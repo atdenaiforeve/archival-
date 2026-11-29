@@ -5,6 +5,13 @@
 :root {
   --serif: "Palatino Linotype", Palatino, "Book Antiqua", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --bar: 26px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --top: calc(var(--bar) + var(--safe-t));
+  --bot: calc(var(--bar) + var(--safe-b));
+  --zoom: 1;
   --paper: #d8dccf;
   --paper-ink: #1b2528;
   --cls: #5b2624;
@@ -20,15 +27,16 @@
 /* ---------- Classification banners (fixed, top and bottom, as on controlled documents) ---------- */
 .cls-bar {
   position: fixed; left: 0; right: 0; z-index: 65; height: var(--bar);
-  display: flex; align-items: center; justify-content: center; padding: 0 12px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; padding: 0 max(12px, var(--safe-r)) 0 max(12px, var(--safe-l)); overflow: hidden;
   background: var(--cls); color: var(--cls-text);
   font: 700 11px/1 var(--font); letter-spacing: .3em; text-align: center; text-transform: uppercase; white-space: nowrap;
 }
-.cls-top { top: 0; border-bottom: 1px solid var(--cls-edge); }
-.cls-bottom { bottom: 0; border-top: 1px solid var(--cls-edge); }
-body { padding: var(--bar) 0; }
-.shell { min-height: calc(100vh - 2 * var(--bar)); min-height: calc(100svh - 2 * var(--bar)); }
-.rail { top: var(--bar); height: calc(100vh - 2 * var(--bar)); height: calc(100svh - 2 * var(--bar)); }
+.cls-top { top: 0; height: var(--top); padding-top: var(--safe-t); border-bottom: 1px solid var(--cls-edge); }
+.cls-bottom { bottom: 0; height: var(--bot); padding-bottom: var(--safe-b); border-top: 1px solid var(--cls-edge); }
+body { padding: var(--top) var(--safe-r) var(--bot) var(--safe-l); }
+body { min-height: calc(100vh / var(--zoom)); min-height: calc(100svh / var(--zoom)); }
+.shell { min-height: calc(100vh / var(--zoom) - var(--top) - var(--bot)); min-height: calc(100svh / var(--zoom) - var(--top) - var(--bot)); }
+.rail { top: var(--top); height: calc(100vh / var(--zoom) - var(--top) - var(--bot)); height: calc(100svh / var(--zoom) - var(--top) - var(--bot)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
 /* ---------- Atmosphere: engraved paper, soft light, grain, watermarks ---------- */
 body {
@@ -47,7 +55,7 @@ html::after { content: ""; position: fixed; inset: 0; z-index: 66; pointer-event
   color: transparent; -webkit-text-stroke: 2px #b4605a15;
 }
 .stage::after {
-  content: ""; position: fixed; right: 3vw; bottom: calc(var(--bar) + 3vh); z-index: -1; pointer-events: none;
+  content: ""; position: fixed; right: 3vw; bottom: calc(var(--bot) + 3vh); z-index: -1; pointer-events: none;
   width: min(36vw, 400px); aspect-ratio: 1; background: url("../img/seal.svg") center / contain no-repeat; opacity: .055;
 }
 .js-fx .stage { animation: page-in .3s ease both; }
@@ -157,7 +165,7 @@ h2 { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacin
 .foot::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 8px; pointer-events: none; opacity: .38; background: url("../img/microprint.svg") left top / 360px 8px repeat-x; }
 
 /* ---------- Boot screen: terminal authentication, vault doors ---------- */
-.boot { display: none; align-items: center; justify-content: center; padding: calc(var(--bar) + 12px) 16px; background: none; opacity: 1; transition: none; overflow: hidden; }
+.boot { display: none; align-items: center; justify-content: center; padding: calc(var(--top) + 12px) max(16px, var(--safe-r)) calc(var(--bot) + 12px) max(16px, var(--safe-l)); background: none; opacity: 1; transition: none; overflow: hidden; }
 html.booting .boot { display: flex; }
 .boot.done { opacity: 1; pointer-events: none; }
 
@@ -230,7 +238,7 @@ html.booting .boot { display: flex; }
 .boot-line.head .t { font-family: var(--serif); font-size: 13.5px; letter-spacing: .08em; }
 
 @media (max-width: 640px) {
-  .boot { align-items: safe center; overflow-y: auto; padding: calc(var(--bar) + 14px) 14px calc(var(--bar) + 14px); }
+  .boot { align-items: safe center; overflow-y: auto; padding: calc(var(--top) + 14px) max(14px, var(--safe-r)) calc(var(--bot) + 14px) max(14px, var(--safe-l)); }
   .boot-panel { padding: 14px 16px 12px; }
   .boot-head { margin-bottom: 12px; padding-bottom: 8px; font-size: 9.5px; letter-spacing: .12em; }
   .boot-rule { margin: 8px 0 6px; }
@@ -273,6 +281,112 @@ html.booting .boot { display: flex; }
 }
 @media (hover: none) { .folder:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .js-fx .stage { animation: none; } }
+
+/* =====================================================================
+   ADAPTIVE DISPLAY: phones, foldables, tablets, laptops, desktops,
+   ultrawide monitors, 4K screens and TVs. Presentation only.
+   ===================================================================== */
+html { min-width: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* the base sheet forced 320px, which scrolls sideways on 280px foldable covers and narrow windows */
+/* Viewport units are multiplied by CSS zoom, so every viewport-height rule is divided back by it. */
+.dialog { max-height: calc(92vh / var(--zoom)); max-height: calc(92svh / var(--zoom)); }
+.lightbox .stage-media { max-height: calc(68vh / var(--zoom)); }
+img, svg, video, canvas { max-width: 100%; }
+.main, .stage, .viewer, .control, .deck, .panel, .notice { min-width: 0; }
+.record-table td, .record-table th, .f-name, h1, h2, .lede { overflow-wrap: anywhere; }
+
+/* ---- Touch screens: real 44px targets, 16px inputs (stops iOS zooming on focus) ---- */
+@media (pointer: coarse) {
+  .crumbs { gap: 0 4px; margin-bottom: 10px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; margin: 0 -6px; }
+  .search { min-height: 46px; }
+  .search input, .password-row input { min-height: 44px; font-size: 16px; }
+  .btn, .boot-skip, .archid-check { min-height: 44px; }
+  .nav a { min-height: 44px; }
+  .tx-row { min-height: 52px; }
+  .close { min-width: 44px; min-height: 44px; }
+}
+
+/* ---- Very small phones, folded foldables, small watches' browsers ---- */
+@media (max-width: 360px) {
+  .cls-bar { font-size: 9px; letter-spacing: .12em; }
+  .main { padding-left: 14px; padding-right: 14px; }
+  h1 { font-size: clamp(24px, 9vw, 30px); }
+  .banner { letter-spacing: .06em; padding-left: 12px; padding-right: 12px; }
+  .folder { padding: 16px; }
+  .main:not(.home)::before { display: none; }
+  .main:not(.home) h1, .main:not(.home) .subtitle, .main:not(.home) .lede { padding-right: 0; }
+  .boot-title { font-size: 22px; letter-spacing: .2em; }
+}
+
+/* ---- Short screens (landscape phones, split-screen windows): compact chrome ---- */
+@media (max-height: 520px) {
+  :root { --bar: 20px; }
+  .cls-bar { font-size: 9.5px; letter-spacing: .18em; }
+  .banner { min-height: 30px; }
+}
+@media (max-height: 520px) and (max-width: 1000px) {
+  .rail { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px max(14px, 2vw); }
+  .brand-sub { display: none !important; } /* has an inline display:block, hence !important */
+  .rail-foot .chip small { display: none; }
+  .brand { min-height: 40px; align-items: center; }
+  .brand-mark { width: 26px; height: 26px; flex-basis: 26px; }
+  .nav { flex: 1 1 auto; padding-bottom: 0; }
+  .nav a { min-height: 36px; }
+  .rail-foot { margin-left: auto; }
+  .main { padding-top: 16px; padding-bottom: 36px; }
+  .crumbs { margin-bottom: 8px; }
+  .hero .seal, .main:not(.home)::before { display: none; }
+  .main:not(.home) h1, .main:not(.home) .subtitle, .main:not(.home) .lede { padding-right: 0; }
+  .boot { align-items: safe center; overflow-y: auto; padding-top: calc(var(--top) + 8px); padding-bottom: calc(var(--bot) + 8px); }
+  .boot-panel { padding: 12px 22px 0; }
+  .boot-actions { position: sticky; bottom: 0; z-index: 3; margin: 8px -22px 0; padding: 8px 22px; background: #091114; border-top: 1px solid var(--line); }
+  .boot-body { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; }
+  .boot-seal { width: 96px; height: 96px; }
+  .boot-log { min-height: 0; font-size: 11px; line-height: 1.55; }
+  .boot-head { margin-bottom: 8px; padding-bottom: 6px; }
+  .boot-bar { margin-top: 10px; }
+  .boot-foot { margin-top: 8px; padding-top: 8px; }
+  .boot-actions { margin-top: 8px; }
+  .boot-hint { display: none; }
+}
+/* Very short screens: drop the secondary boot text so the checks and Skip stay in view */
+@media (max-height: 440px) {
+  .boot-sub, .boot-rule, .boot-notice, .boot-head { display: none; }
+  .boot-foot { margin-top: 6px; padding-top: 6px; justify-content: flex-end; border-top: 0; }
+  .boot-title { font-size: 20px; }
+  .boot-log { line-height: 1.45; }
+}
+
+/* ---- Wider layouts get a wider reading column ---- */
+@media (min-width: 1600px) { .main { max-width: 1240px; margin-left: auto; margin-right: auto; } }
+
+/* ---- Large screens: scale the whole interface so it stays comfortable to read.
+        Uses CSS zoom (Chrome, Safari, Edge, Firefox 126+); older browsers just show the normal size. ---- */
+@media (min-width: 1700px) and (min-height: 900px) { :root { --zoom: 1.15; zoom: 1.15; } }
+@media (min-width: 2300px) and (min-height: 1240px) { :root { --zoom: 1.5; zoom: 1.5; } }
+@media (min-width: 3200px) and (min-height: 1800px) { :root { --zoom: 2; zoom: 2; } }
+@media (min-width: 5000px) and (min-height: 2800px) { :root { --zoom: 3; zoom: 3; } }
+/* Screens with no pointing device at all (TV browsers driven by a remote): ten-foot sizing */
+@media (min-width: 1200px) and (any-pointer: none) { :root { --zoom: 1.35; zoom: 1.35; } }
+
+/* ---- Keyboard / remote-control focus: unmistakable on every screen ---- */
+:focus-visible { outline: 3px solid var(--cyan-2); outline-offset: 3px; border-radius: 2px; }
+.folder:focus-visible, .btn:focus-visible, .tx-row:focus-visible, .nav a:focus-visible { outline-offset: 2px; box-shadow: 0 0 0 6px #58b4b033; }
+
+/* ---- Accessibility modes ---- */
+@media (prefers-contrast: more) {
+  :root { --muted: #aebfc4; --text-2: #cdd9dc; --line: #3d535b; --line-2: #587985; }
+  html::after, .stage::before, .stage::after { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  html::before, html::after, .stage::before, .stage::after, h1::after, .boot-door::before, .boot-rule, .banner::after, .foot::before { display: none; }
+  .cls-bar, .folder, .btn, .control, .viewer, .deck, .panel, .dialog, .boot-panel { border: 1px solid CanvasText; }
+  .stamp, .boot-stamp { -webkit-mask-image: none; mask-image: none; border-color: CanvasText; color: CanvasText; }
+  :focus-visible { outline-color: Highlight; }
+}
 @media print {
   body { padding: 0; }
   html::before, html::after, .stage::before, .stage::after, .main:not(.home)::before { display: none !important; }
