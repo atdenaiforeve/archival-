@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="assets/css/archival-fx.css">
 <script>
 (function(){try{var d=document.documentElement,q=/[?&]boot\b/.test(location.search);
-if((q||!sessionStorage.getItem('archival-boot'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('booting');setTimeout(function(){d.classList.remove('booting')},15000);}}catch(e){}})();
+if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');setTimeout(function(){d.classList.remove('booting')},15000);}}catch(e){}})();
 </script>
 </head>
 <body>

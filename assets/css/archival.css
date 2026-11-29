@@ -472,9 +472,6 @@ label.field { display: block; margin-bottom: 8px; color: var(--text-2); font-siz
   .file-status { display: none; }
 }
 @media (hover: none) { .folder:hover { transform: none; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
-}
 @media print {
   body { background: #fff; color: #111; }
   body::before, .rail, .banner, .foot, .table-tools, .crumbs, .btn-row { display: none !important; }
