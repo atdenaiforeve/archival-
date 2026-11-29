@@ -18,6 +18,12 @@
     setInterval(tick, 1000);
   }
 
+  // Slow scan band (CSS-animated, decorative; hidden for reduced-motion users).
+  const band = document.createElement("div");
+  band.className = "scanband";
+  band.setAttribute("aria-hidden", "true");
+  document.body.appendChild(band);
+
   // Press / to jump to the search box on pages that have one.
   document.addEventListener("keydown", event => {
     if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
