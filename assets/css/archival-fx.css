@@ -151,9 +151,109 @@ h2 { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacin
 .btn { text-transform: uppercase; letter-spacing: .08em; font-size: 12.5px; }
 .btn:active, .archid-check:active { transform: translateY(1px); }
 
-/* ---------- Boot screen ---------- */
-.boot { background: radial-gradient(ellipse at center, #0f1c20 0%, var(--ink) 72%); }
-.boot-bar span { box-shadow: 0 0 8px var(--cyan); }
+/* ---------- Microprint security lines ---------- */
+.banner::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 8px; z-index: 1; pointer-events: none; opacity: .38; background: url("../img/microprint.svg") left top / 360px 8px repeat-x; }
+.foot { position: relative; }
+.foot::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 8px; pointer-events: none; opacity: .38; background: url("../img/microprint.svg") left top / 360px 8px repeat-x; }
+
+/* ---------- Boot screen: terminal authentication, vault doors ---------- */
+.boot { display: none; align-items: center; justify-content: center; padding: calc(var(--bar) + 12px) 16px; background: none; opacity: 1; transition: none; overflow: hidden; }
+html.booting .boot { display: flex; }
+.boot.done { opacity: 1; pointer-events: none; }
+
+.boot-door {
+  position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden;
+  background: repeating-linear-gradient(0deg, #ffffff05 0, #ffffff05 1px, transparent 1px, transparent 4px), var(--ink);
+  transition: transform 1.05s cubic-bezier(.72, 0, .18, 1) .12s;
+}
+.boot-door.l { left: 0; background-image: repeating-linear-gradient(0deg, #ffffff05 0, #ffffff05 1px, transparent 1px, transparent 4px), radial-gradient(ellipse 110% 85% at 100% 50%, #112226, var(--ink) 78%); box-shadow: inset -22px 0 36px -26px #58b4b04d; border-right: 1px solid var(--line-2); }
+.boot-door.r { right: 0; background-image: repeating-linear-gradient(0deg, #ffffff05 0, #ffffff05 1px, transparent 1px, transparent 4px), radial-gradient(ellipse 110% 85% at 0% 50%, #112226, var(--ink) 78%); box-shadow: inset 22px 0 36px -26px #58b4b04d; border-left: 1px solid var(--line-2); }
+.boot-door::before { content: ""; position: absolute; top: 50%; width: min(118vh, 1000px); aspect-ratio: 1; background: url("../img/seal.svg") center / contain no-repeat; opacity: .08; }
+.boot-door.l::before { right: 0; transform: translate(50%, -50%); }
+.boot-door.r::before { left: 0; transform: translate(-50%, -50%); }
+.boot-door::after { content: ""; position: absolute; top: 0; bottom: 0; width: 26px; background: repeating-linear-gradient(0deg, #ffffff0a 0, #ffffff0a 2px, transparent 2px, transparent 18px); }
+.boot-door.l::after { right: 0; }
+.boot-door.r::after { left: 0; }
+.boot-seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, transparent, var(--cyan-2) 20%, var(--cyan-2) 80%, transparent); box-shadow: 0 0 14px #58b4b0aa; transition: opacity .3s; }
+.boot.done .boot-door.l { transform: translateX(-101%); }
+.boot.done .boot-door.r { transform: translateX(101%); }
+.boot.done .boot-seam { opacity: 0; }
+.boot.done .boot-panel { opacity: 0; transform: scale(.97); transition: opacity .28s ease, transform .28s ease; }
+
+.boot-panel {
+  position: relative; z-index: 2; width: min(100%, 780px); padding: 22px 30px 18px;
+  background: #091114f0; border: 1px solid var(--line-2); outline: 1px solid var(--line); outline-offset: 6px;
+  box-shadow: 0 30px 90px #000d;
+}
+.boot-panel::before {
+  content: ""; position: absolute; inset: -12px; pointer-events: none;
+  background:
+    linear-gradient(var(--cyan-2), var(--cyan-2)) 0 0 / 18px 1px no-repeat, linear-gradient(var(--cyan-2), var(--cyan-2)) 0 0 / 1px 18px no-repeat,
+    linear-gradient(var(--cyan-2), var(--cyan-2)) 100% 0 / 18px 1px no-repeat, linear-gradient(var(--cyan-2), var(--cyan-2)) 100% 0 / 1px 18px no-repeat,
+    linear-gradient(var(--cyan-2), var(--cyan-2)) 0 100% / 18px 1px no-repeat, linear-gradient(var(--cyan-2), var(--cyan-2)) 0 100% / 1px 18px no-repeat,
+    linear-gradient(var(--cyan-2), var(--cyan-2)) 100% 100% / 18px 1px no-repeat, linear-gradient(var(--cyan-2), var(--cyan-2)) 100% 100% / 1px 18px no-repeat;
+}
+.boot-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; }
+.boot-ref { font-family: var(--mono); letter-spacing: .1em; color: var(--text-2); }
+.boot-body { display: grid; grid-template-columns: 176px minmax(0, 1fr); gap: 30px; align-items: center; }
+.boot-seal { position: relative; width: 176px; height: 176px; }
+.boot-seal img { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 14px #000a); animation: seal-in .9s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes seal-in { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+.boot-ring { position: absolute; inset: -11px; width: calc(100% + 22px); height: calc(100% + 22px); transform: rotate(-90deg); fill: none; }
+.boot-ring .track { stroke: var(--line-2); stroke-width: 1.4; stroke-dasharray: 2 4; }
+.boot-ring .fill { stroke: var(--cyan-2); stroke-width: 2.4; stroke-dasharray: 590.62; stroke-dashoffset: 590.62; stroke-linecap: butt; transition: stroke-dashoffset .45s ease; filter: drop-shadow(0 0 3px var(--cyan)); }
+.boot-title { font-family: var(--serif); font-size: 32px; font-weight: 700; letter-spacing: .26em; line-height: 1.1; }
+.boot-sub { margin-top: 6px; color: var(--muted); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.boot-rule { height: 16px; margin: 12px 0 10px; opacity: .7; background: url("../img/guilloche.svg") left center / 120px 16px repeat-x; }
+.boot-log { min-height: 232px; font-size: 12.5px; line-height: 1.95; }
+.boot-bar {
+  height: 10px; margin-top: 22px; background: var(--line); overflow: hidden;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 16px);
+  mask-image: repeating-linear-gradient(90deg, #000 0, #000 12px, transparent 12px, transparent 16px);
+}
+.boot-bar span { background: var(--cyan-2); box-shadow: none; transition: width .45s ease; }
+.boot-meter { display: flex; justify-content: space-between; margin-top: 7px; color: var(--muted); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; }
+.boot-meter span:last-child { font-family: var(--mono); color: var(--cyan-2); }
+.boot-foot { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-top: 16px; padding-top: 14px; border-top: 3px double var(--line-2); }
+.boot-notice { margin: 0; max-width: 46ch; color: var(--text-2); font-size: 11.5px; line-height: 1.6; }
+.boot-notice strong { color: var(--cyan-2); text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+.boot-stamp {
+  flex: 0 0 auto; padding: 7px 14px; border: 2px solid var(--red); outline: 1px solid var(--red); outline-offset: 2px; border-radius: 3px;
+  color: var(--red-2); font-weight: 800; font-size: 12px; letter-spacing: .24em; text-transform: uppercase; opacity: 0;
+  -webkit-mask-image: var(--stamp-mask); mask-image: var(--stamp-mask);
+}
+.boot-stamp.show { animation: boot-stamp .55s cubic-bezier(.2, .7, .2, 1) forwards; }
+@keyframes boot-stamp { 0% { opacity: 0; transform: scale(2.3) rotate(-14deg); } 62% { opacity: 1; transform: scale(.94) rotate(-4deg); } 100% { opacity: .94; transform: scale(1) rotate(-3deg); } }
+.boot-actions { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.boot-skip { margin-top: 0; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; }
+.boot-hint { color: var(--muted); font-size: 10.5px; letter-spacing: .08em; }
+.boot-line.head .t { font-family: var(--serif); font-size: 13.5px; letter-spacing: .08em; }
+
+@media (max-width: 640px) {
+  .boot { align-items: safe center; overflow-y: auto; padding: calc(var(--bar) + 14px) 14px calc(var(--bar) + 14px); }
+  .boot-panel { padding: 14px 16px 12px; }
+  .boot-head { margin-bottom: 12px; padding-bottom: 8px; font-size: 9.5px; letter-spacing: .12em; }
+  .boot-rule { margin: 8px 0 6px; }
+  .boot-bar { margin-top: 14px; }
+  .boot-foot { margin-top: 12px; padding-top: 10px; }
+  .boot-actions { margin-top: 10px; }
+  .boot-body { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .boot-main { min-width: 0; }
+  .boot-sub { letter-spacing: .08em; }
+  .boot-line.head .t { font-size: 12px; letter-spacing: .04em; }
+  .boot-seal { width: 96px; height: 96px; margin: 6px auto 0; }
+  .boot-main { text-align: left; }
+  .boot-title { font-size: 25px; }
+  .boot-log { min-height: 198px; font-size: 11px; line-height: 1.8; }
+  .boot-foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .boot-hint { display: none; }
+}
+@media (max-height: 700px) and (min-width: 641px) {
+  .boot-panel { padding: 16px 26px 14px; }
+  .boot-seal { width: 140px; height: 140px; }
+  .boot-body { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; }
+  .boot-log { min-height: 214px; line-height: 1.75; }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {

@@ -27,11 +27,30 @@ if((q||!sessionStorage.getItem('archival-boot'))&&!matchMedia('(prefers-reduced-
 <symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </defs></svg>
 <div class="boot" id="boot" role="status" aria-live="polite" aria-label="ARCHIVAL is starting">
-<div class="boot-inner">
-<svg class="boot-mark" aria-hidden="true"><use href="#i-mark"/></svg>
+<div class="boot-door l" aria-hidden="true"></div>
+<div class="boot-door r" aria-hidden="true"></div>
+<div class="boot-seam" aria-hidden="true"></div>
+<div class="boot-panel">
+<div class="boot-head"><span>FARB records division</span><span class="boot-ref" id="bootRef">Session ref</span></div>
+<div class="boot-body">
+<div class="boot-seal" aria-hidden="true">
+<svg class="boot-ring" viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="94"/><circle class="fill" id="bootRing" cx="100" cy="100" r="94"/></svg>
+<img src="assets/img/seal.svg" alt="" width="176" height="176">
+</div>
+<div class="boot-main">
+<div class="boot-title">ARCHIVAL</div>
+<div class="boot-sub">Central records database // terminal start-up</div>
+<div class="boot-rule" aria-hidden="true"></div>
 <div class="boot-log" id="bootLog"></div>
+</div>
+</div>
 <div class="boot-bar" aria-hidden="true"><span id="bootBar"></span></div>
-<button class="boot-skip" id="bootSkip" type="button">Skip</button>
+<div class="boot-meter" aria-hidden="true"><span>System check</span><span id="bootPct">000%</span></div>
+<div class="boot-foot">
+<p class="boot-notice"><strong>Notice.</strong> This is a restricted records system. Unauthorised access to, or alteration of, archive records is prohibited.</p>
+<div class="boot-stamp" id="bootStamp" aria-hidden="true">Restricted archive</div>
+</div>
+<div class="boot-actions"><button class="boot-skip" id="bootSkip" type="button">Skip</button><span class="boot-hint">Press Enter, Space or Esc to skip</span></div>
 </div>
 </div>
 <div class="shell">

@@ -10,27 +10,48 @@
 
   const log = document.getElementById("bootLog");
   const bar = document.getElementById("bootBar");
+  const ring = document.getElementById("bootRing");
+  const pct = document.getElementById("bootPct");
+  const stamp = document.getElementById("bootStamp");
+  const ref = document.getElementById("bootRef");
   const skip = document.getElementById("bootSkip");
+  const RING_LENGTH = 2 * Math.PI * 94;
   let skipped = false;
   let finished = false;
+
+  // Session reference shown in the panel header (presentation only; not stored anywhere).
+  if (ref) {
+    const d = new Date();
+    const day = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    const tag = Math.floor(Math.random() * 0xffff).toString(16).toUpperCase().padStart(4, "0");
+    ref.textContent = "Session " + day + "-" + tag;
+  }
 
   const sleep = ms => new Promise(resolve => {
     const id = setTimeout(resolve, skipped ? 0 : ms);
     if (skipped) clearTimeout(id);
   });
 
+  function progress(fraction) {
+    const value = Math.max(0, Math.min(1, fraction));
+    bar.style.width = Math.round(value * 100) + "%";
+    if (ring) ring.style.strokeDashoffset = String(RING_LENGTH * (1 - value));
+    if (pct) pct.textContent = String(Math.round(value * 100)).padStart(3, "0") + "%";
+  }
+
   function finish() {
     if (finished) return;
     finished = true;
     try { sessionStorage.setItem("archival-boot", "1"); } catch (e) { /* storage unavailable */ }
     document.removeEventListener("keydown", onKey);
-    boot.classList.add("done");
-    root.classList.remove("booting");
-    setTimeout(() => { boot.hidden = true; boot.style.display = "none"; }, 600);
+    progress(1);
+    boot.classList.add("done");          // the doors slide open
+    root.classList.remove("booting");    // the archive is revealed behind them
+    setTimeout(() => { boot.hidden = true; boot.style.display = "none"; }, 1400);
   }
 
   function onKey(event) {
-    if (["Enter", "Escape", " "].includes(event.key)) { skipped = true; finish(); }
+    if (["Enter", "Escape", " "].includes(event.key)) { event.preventDefault(); skipped = true; finish(); }
   }
 
   skip.addEventListener("click", () => { skipped = true; finish(); });
@@ -51,23 +72,27 @@
 
   const STEPS = [
     { text: "FARB // CENTRAL RECORDS DATABASE", head: true },
-    { text: "Starting archive system", status: "OK" },
+    { text: "Initialising archive terminal", status: "OK" },
+    { text: "Verifying system integrity", status: "OK" },
     { text: "Reading directory index", status: "OK" },
     { text: "Mounting record collections (3)", status: "OK" },
+    { text: "Loading record registers (2019-2026)", status: "OK" },
     { text: "Checking device identity (ARCHID)", status: archidResult },
+    { text: "Applying classification markings", status: "OK" },
     { text: "Archive ready", head: true, status: "OPERATIONAL" }
   ];
 
   async function type(el, text) {
     for (let i = 1; i <= text.length && !skipped; i++) {
       el.textContent = text.slice(0, i);
-      await sleep(i === 1 ? 0 : 16);
+      await sleep(i === 1 ? 0 : 11);
     }
     el.textContent = text;
   }
 
   async function run() {
-    await sleep(350);
+    progress(0);
+    await sleep(450);
     for (let i = 0; i < STEPS.length && !skipped; i++) {
       const step = STEPS[i];
       const line = document.createElement("div");
@@ -81,16 +106,17 @@
       await type(t, step.text);
       if (step.status) {
         lead.textContent = ".".repeat(60);
-        await sleep(i === 0 ? 0 : 260);
+        await sleep(i === 0 ? 0 : 190);
         const result = typeof step.status === "function" ? await step.status() : [step.status, ""];
         s.textContent = Array.isArray(result) ? result[0] : result;
         if (Array.isArray(result) && result[1]) s.classList.add(result[1]);
       }
       line.classList.remove("boot-cursor");
-      bar.style.width = Math.round(((i + 1) / STEPS.length) * 100) + "%";
-      await sleep(step.head ? 220 : 120);
+      progress((i + 1) / STEPS.length);
+      await sleep(step.head ? 200 : 90);
     }
-    await sleep(650);
+    if (!skipped && stamp) { stamp.classList.add("show"); await sleep(1100); }
+    await sleep(250);
     finish();
   }
 
