@@ -48,13 +48,13 @@
 <h1>Written Records</h1>
 <p class="lede">Official reports, personnel registers, internal memoranda and administrative records catalogued by ARCHIVAL.</p>
 <dl class="control">
-<div><dt>Collection status</dt><dd class="ok">8 FILES CATALOGUED</dd></div>
+<div><dt>Collection status</dt><dd class="ok" id="docStatus">8 FILES CATALOGUED</dd></div>
 <div><dt>Directory</dt><dd>DOC-001</dd></div>
-<div><dt>Catalogued items</dt><dd>008</dd></div>
+<div><dt>Catalogued items</dt><dd id="docItems">008</dd></div>
 <div><dt>Folder access</dt><dd class="alert">Restricted</dd></div>
 </dl>
 <section aria-labelledby="records-title">
-<div class="section-head"><h2 id="records-title">Written records directory</h2><span class="note">CATALOGUED ITEMS // 008</span></div>
+<div class="section-head"><h2 id="records-title">Written records directory</h2><span class="note" id="docItemsNote">CATALOGUED ITEMS // 008</span></div>
 <div class="folders">
 <button class="folder" type="button" id="openFolder" aria-haspopup="dialog" aria-controls="folderDialog">
 <span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg><span class="f-code">FARB-PER-001</span></span>
@@ -147,6 +147,8 @@
 </div>
 <script src="../assets/js/archid.js"></script>
 <script src="folders-data.js"></script>
+<script src="../assets/js/archival-counts.js"></script>
+<script>(()=>{const n=window.ARCHIVAL_COUNTS.docs,p=String(n).padStart(3,"0");document.getElementById("docStatus").textContent=n.toLocaleString()+(n===1?" FILE":" FILES")+" CATALOGUED";document.getElementById("docItems").textContent=p;document.getElementById("docItemsNote").textContent="CATALOGUED ITEMS // "+p;})();</script>
 <script>
 /* Personnel folder (FARB-PER-001) settings come from documents/folders-data.js ("personnel"). Do not edit them here. */
 const PERSONNEL_ACCESS_CODE=String(((window.ARCHIVAL_DATA||{}).personnel||{}).accessCode??'2019');

@@ -81,11 +81,11 @@
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
+<script src="../documents/folders-data.js"></script>
 <script>
-/* Filing a transmission: add an entry here. Leave the list empty to show the empty state.
-   { id:"AUD-001-001", title:"…", src:"files/name.mp3", length:"03:12", recorded:"2019-04-02", classification:"RESTRICTED", summary:"…" } */
+/* Transmissions are filed in documents/folders-data.js ("audio"). Do not edit them here. */
 (() => {
- const TRANSMISSIONS = [];
+ const TRANSMISSIONS = (window.ARCHIVAL_DATA && window.ARCHIVAL_DATA.audio) || [];
  const rows = document.getElementById('txRows');
  const empty = document.getElementById('txEmpty');
  const audio = document.getElementById('audioEl');

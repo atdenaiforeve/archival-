@@ -75,12 +75,11 @@
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
+<script src="../documents/folders-data.js"></script>
 <script>
-/* Filing evidence: add an entry here. Leave the list empty to show the empty state.
-   { id:"VIS-001-001", title:"…", type:"image" | "video", src:"files/name.jpg", poster:"files/thumb.jpg",
-     recorded:"2019-04-02", classification:"RESTRICTED", summary:"…" } */
+/* Evidence is filed in documents/folders-data.js ("visual"). Do not edit it here. */
 (() => {
- const EVIDENCE = [];
+ const EVIDENCE = (window.ARCHIVAL_DATA && window.ARCHIVAL_DATA.visual) || [];
  const grid = document.getElementById('evGrid');
  const empty = document.getElementById('evEmpty');
  const box = document.getElementById('lightbox');

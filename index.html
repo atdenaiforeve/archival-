@@ -94,17 +94,17 @@ if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');set
 <a class="folder" href="documents/">
 <span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg><span class="f-code">DOC-001</span></span>
 <span><span class="f-name">Written Records</span><span class="f-desc" style="display:block">Reports, memos, files</span></span>
-<span class="f-meta"><span><strong>8</strong> files catalogued</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
+<span class="f-meta"><span id="countDocs"><strong>8</strong> files catalogued</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>
 <a class="folder" href="audio/">
 <span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-audio"/></svg><span class="f-code">AUD-001</span></span>
 <span><span class="f-name">Audio Transmissions</span><span class="f-desc" style="display:block">Voice logs, signals, recordings</span></span>
-<span class="f-meta"><span>No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
+<span class="f-meta"><span id="countAudio">No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>
 <a class="folder" href="visual/">
 <span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-image"/></svg><span class="f-code">VIS-001</span></span>
 <span><span class="f-name">Visual Evidence</span><span class="f-desc" style="display:block">Video, photographs, footage</span></span>
-<span class="f-meta"><span>No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
+<span class="f-meta"><span id="countVisual">No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>
 </div>
 
@@ -116,5 +116,7 @@ if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');set
 <script src="./assets/js/archival-boot.js"></script>
 <script src="./assets/js/archival-fx.js"></script>
 <script src="./assets/js/archival-ui.js"></script>
+<script src="./documents/folders-data.js"></script>
+<script src="./assets/js/archival-counts.js"></script>
 </body>
 </html>

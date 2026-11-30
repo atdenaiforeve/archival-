@@ -8,7 +8,7 @@ ChatGPT edits **only these**:
 
 1. `documents/folders-data.js`: every folder and its settings (the one file with all the labels).
 2. New files it creates inside `documents/files/` (document pages `.html`, employee lists `.txt`).
-3. The audio/visual lists (section D), if asked.
+3. The `"audio"` and `"visual"` lists inside that same data file (section D), if asked.
 
 ChatGPT must **never** edit any other file: no `.css`, no other `.js`, no `index.html` pages, no existing records (`2019.html` to `2026.html` and their `.txt`/`.json` data files), nothing in `assets/`, and never anything about ARCHID. If something visual looks wrong, tell Claude; do not fix it yourself.
 
@@ -22,7 +22,7 @@ Other rules:
 
 ## A. The data file: `documents/folders-data.js`
 
-It is the text `window.ARCHIVAL_DATA = { ... };` where `{ ... }` is **valid JSON** (double quotes, commas between items, no trailing commas, no comments). Keep the first and last line exactly as they are.
+It is the text `window.ARCHIVAL_DATA = { ... };` where `{ ... }` is **valid JSON** (double quotes, commas between items, no trailing commas, no comments). Keep the first and last line exactly as they are, and keep all four top-level keys (`personnel`, `folders`, `audio`, `visual`).
 
 ```
 window.ARCHIVAL_DATA = {
@@ -47,7 +47,9 @@ window.ARCHIVAL_DATA = {
       ],
       "employeesFiles": [ "files/folder-010-employees-01.txt", "files/folder-010-employees-02.txt" ]
     }
-  ]
+  ],
+  "audio": [],
+  "visual": []
 };
 ```
 
@@ -91,20 +93,24 @@ Never type thousands of names into `folders-data.js`. Instead:
 
 ## D. Audio and visual (only if asked)
 
-Put the media file in `audio/files/` or `visual/files/`, then add one entry to the list in that page (`const TRANSMISSIONS = [ ... ];` in `audio/index.html`, or `const EVIDENCE = [ ... ];` in `visual/index.html`). These are the only two places outside `documents/` where ChatGPT may add a line.
+Put the media file in `audio/files/` or `visual/files/`, then add an entry to the `"audio"` or `"visual"` list at the bottom of `documents/folders-data.js` (valid JSON, comma between entries). **Always keep both lists in the file, even when empty (`[]`).**
 
 ```
-{ id: "AUD-001-001", title: "TITLE", src: "files/name.mp3", length: "03:12", recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." },
-{ id: "VIS-001-001", title: "TITLE", type: "image", src: "files/name.jpg", recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." },
+"audio": [
+  { "id": "AUD-001-001", "title": "TITLE", "src": "files/name.mp3", "length": "03:12", "recorded": "2022-03-14", "classification": "RESTRICTED", "summary": "Short description." }
+],
+"visual": [
+  { "id": "VIS-001-001", "title": "TITLE", "type": "image", "src": "files/name.jpg", "recorded": "2022-03-14", "classification": "RESTRICTED", "summary": "Short description." }
+]
 ```
-(video: `type: "video"`, optional `poster: "files/thumb.jpg"`.)
+(video: `"type": "video"`, optional `"poster": "files/thumb.jpg"`. `src` is relative to the audio or visual page, so `files/name.mp3` means `audio/files/name.mp3`.) IDs count up: `AUD-001-001`, `AUD-001-002`, ... Nothing else needs editing; the pages, folders and counts update by themselves.
 
 ## E. Check the work
 
 After a batch, run `python3 _templates/check-data.py` from the repo root (or ask Claude to). It confirms the JSON is valid, codes are unique, every file exists, every employee line is well formed, names are unique and every folder has a password. Fix everything it lists.
 
-## F. Home page counts
-The home page cards show fixed text such as `8 files catalogued`. After adding material, ask Claude to update them.
+## F. Counts are automatic
+The home page cards and the collection pages work out their "N files catalogued" counts from `folders-data.js` (the 8 original records plus every file in every folder; audio and visual entries). Nobody edits counts by hand.
 
 ## G. Big yearly registers (2027 and later)
 Use 1,000-line segment files (`documents/2027-personnel-01.txt` ...) and ask Claude to build the page; it uses `assets/js/archival-roster.js`. Never put thousands of rows into an `.html` file.

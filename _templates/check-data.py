@@ -43,6 +43,17 @@ for f in data.get("folders", []):
     dup = [k for k, v in names.items() if v > 1]
     if dup: bad.append("%s: %d duplicate employee names, e.g. %s" % (code, len(dup), ", ".join(dup[:3])))
     print("%s: %s | %d files | %d employees | password %s | created by %s" % (code, f.get("name"), len(f.get("files", [])), n, "yes" if f.get("password") else "NO", f.get("createdBy") or "(not recorded)"))
+for key, folder in (("audio", "audio"), ("visual", "visual")):
+    ids = set()
+    for e in data.get(key, []):
+        i = e.get("id", "?")
+        if i in ids: bad.append("%s: duplicate id %s" % (key, i))
+        ids.add(i)
+        for req in ("id", "title", "src"):
+            if not e.get(req): bad.append("%s %s: missing %s" % (key, i, req))
+        if key == "visual" and e.get("type") not in ("image", "video"): bad.append("visual %s: type must be image or video" % i)
+        if e.get("src") and not os.path.isfile(os.path.join(folder, e["src"])): bad.append("%s %s: file not found: %s/%s" % (key, i, folder, e["src"]))
+    print("%s entries: %d" % (key, len(data.get(key, []))))
 print("\nPROBLEMS:" if bad else "\nAll good.")
 for b in bad[:60]: print(" -", b)
 if len(bad) > 60: print(" ...and %d more" % (len(bad) - 60))

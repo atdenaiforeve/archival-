@@ -22,5 +22,7 @@ window.ARCHIVAL_DATA = {
       "employees": [],
       "employeesFiles": []
     }
-  ]
+  ],
+  "audio": [],
+  "visual": []
 };
