@@ -117,3 +117,14 @@ Home page (`index.html`) shows static text on the three folder cards (e.g. `8 fi
 ## PROMPT (paste this into ChatGPT, then add your request)
 
 > I run a fictional government records website called ARCHIVAL. Use the instruction sheet I pasted. I will tell you how many folders and documents to make. For each document, give me the complete finished `.html` file (copy of `written-record.html` with every placeholder filled in and the body text written out in an official, dry, records-office tone), the file name to save it as in `documents/files/`, and then one ready-to-paste `FOLDERS` list block that references all the files, giving each folder a different `password` (and tell me what each password is). Make every code unique and sequential. Never spell out what FARB stands for. Do not change existing records or any code besides what the sheet says. My request: …
+
+---
+
+## E. Big registers (thousands of names): how to keep them fast
+
+The 2024, 2025 and 2026 registers use `assets/js/archival-roster.js`. It draws page 1 straight away, loads the rest in the background, and builds the search index once. To make a new big register (for example 2027) stay fast:
+
+1. Split the names into text files of about **1,000 lines each**, named `documents/2027-personnel-01.txt`, `-02.txt`, … Each line is `ID | Name | Department | Job title`, exactly like the 2025 files.
+2. Copy `documents/2025.html` to `documents/2027.html` and change the year/text. In its last `<script>` block, change the `ARCHIVAL_ROSTER.mount({ segments: [...], expected: N, roles: ROLES })` line: list every segment file in order and set `expected` to the total number of names.
+3. Never put thousands of rows straight into the `.html` file (2023 does this and is the slowest page). Keep names in the `.txt` segments.
+4. Never reorder or edit lines in existing `.txt` files; only add new files.
