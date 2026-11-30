@@ -89,6 +89,7 @@
 <div class="meta-cell"><span>DIRECTORY NAME</span><strong>FARB // PERSONNEL RECORDS</strong></div>
 <div class="meta-cell"><span>DATE CREATED</span><strong>2019</strong></div>
 <div class="meta-cell"><span>RECORD SERIES</span><strong>PERSONNEL / ATTENDANCE</strong></div>
+<div class="meta-cell"><span>CREATED BY</span><strong id="personnelCreatedBy">NOT RECORDED</strong></div>
 <div class="meta-cell"><span>ACCESS STATUS</span><strong id="accessStatus">LOCKED</strong></div>
 </div>
 <div id="lockedPanel">
@@ -145,6 +146,11 @@
 </div>
 <script src="../assets/js/archid.js"></script>
 <script>
+/* Personnel folder (FARB-PER-001) settings. Fictional values; edit these two lines only.
+   PERSONNEL_ACCESS_CODE: any text, any length, any characters (exact match, case-sensitive).
+   PERSONNEL_CREATED_BY:  name of the employee who made the folder (leave '' to show NOT RECORDED). */
+const PERSONNEL_ACCESS_CODE='2019';
+const PERSONNEL_CREATED_BY='';
 (() => {
  const overlay=document.getElementById('folderDialog');
  const open=document.getElementById('openFolder');
@@ -160,6 +166,7 @@
  const statusNote=document.getElementById('archidStatusNote');
  const checkStatusButton=document.getElementById('archidCheckButton');
  let accessGranted=false;
+ document.getElementById('personnelCreatedBy').textContent=PERSONNEL_CREATED_BY||'NOT RECORDED';
  function applyUnlocked(){
   accessGranted=true;
   locked.style.display='none';
@@ -221,7 +228,7 @@
  }
  function hide(){overlay.classList.remove('open');feedback.textContent='';open.focus()}
  async function check(){
-  if(input.value==='2019'){
+  if(input.value===PERSONNEL_ACCESS_CODE){
    applyUnlocked();
    input.value='';
    if(window.ARCHID){
@@ -276,6 +283,7 @@
 <script>
 /* Filing written records: add a folder to FOLDERS (see _templates/README-FOR-CHATGPT.md).
    { code:"FARB-DOC-010", name:"FOLDER NAME", created:"2027", series:"MEMORANDA", summary:"one line", password:"1234",  // password optional; leave it out for an unlocked folder
+     createdBy:"Employee Name",  // who made the folder (optional)
      files:[ { title:"DOCUMENT TITLE", href:"files/document-slug.html", details:"MEMO · 2027" } ],
      employees:[ { name:"Full Name", date:"2027-03-14", role:"Optional job title" } ] }   // employees optional
    Leave FOLDERS empty to show nothing. */
@@ -336,8 +344,8 @@
   opener = trigger; current = f;
   document.getElementById('docDialogTitle').textContent = 'FOLDER // ' + f.code;
   meta.textContent = '';
-  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String((f.files || []).length)], ['ACCESS STATUS', f.password ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
-   const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', '', v)); meta.appendChild(c);
+  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String((f.files || []).length)], ['CREATED BY', f.createdBy || 'NOT RECORDED'], ['ACCESS STATUS', f.password && !f.unlockedNow ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
+   const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', k === 'ACCESS STATUS' ? 'status' : '', v)); if (k === 'ACCESS STATUS') c.lastChild.id = 'docStatusCell'; meta.appendChild(c);
   });
   fb.textContent = ''; fb.className = 'feedback'; pw.value = ''; pw.readOnly = false; pw.type = 'password'; showBtn.textContent = 'SHOW'; confirmBtn.textContent = 'CONFIRM'; passed = false;
   granted.hidden = !f.password;
@@ -357,6 +365,7 @@
    passed = true; current.unlockedNow = true;
    fb.textContent = 'ACCESS GRANTED'; fb.className = 'feedback ok';
    pw.readOnly = true; confirmBtn.textContent = 'ENTER'; confirmBtn.focus();
+   const st = document.getElementById('docStatusCell'); if (st) st.textContent = 'OPEN';
    const lock = current.lockEl; if (lock) lock.textContent = '\u25a3 ACCESS GRANTED';
   } else {
    fb.textContent = 'ACCESS DENIED'; fb.className = 'feedback denied';

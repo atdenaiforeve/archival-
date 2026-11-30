@@ -48,6 +48,7 @@ const FOLDERS = [
     series: "INCIDENT REPORTS",
     summary: "Reports filed after containment events.",
     password: "4821",
+    createdBy: "Employee Name",
     employees: [
       { name: "Full Name", date: "2022-03-14", role: "Optional job title" },
       { name: "Another Name", date: "2022-04-01" }
@@ -134,3 +135,20 @@ The 2024, 2025 and 2026 registers use `assets/js/archival-roster.js`. It draws p
 2. Copy `documents/2025.html` to `documents/2027.html` and change the year/text. Its last script line is `ARCHIVAL_ROSTER.mount({ segments: [...], expected: N, rolesUrl: "2025-jobs.json" })`: list every segment file in order, set `expected` to the total number of names, and point `rolesUrl` at a new `2027-jobs.json` (a JSON list of `[code, department, title, summary]` rows, like `2025-jobs.json`). Job catalogues live in these `.json` files, never inside the `.html`.
 3. Never put thousands of rows straight into the `.html` file (that is what made the old 2023 page slow). Keep names in the `.txt` segments.
 4. Never reorder or edit lines in existing `.txt` files; only add new files.
+
+---
+
+## F. The existing personnel folder (FARB-PER-001): set its password and "created by"
+
+Its settings are two lines at the top of the last big `<script>` in `documents/index.html` (search for `PERSONNEL_ACCESS_CODE`):
+
+```js
+const PERSONNEL_ACCESS_CODE = '2019';   // any text, any length, any characters; exact match, case-sensitive
+const PERSONNEL_CREATED_BY  = '';       // name of the employee who made the folder; '' shows NOT RECORDED
+```
+
+- Change only those two values. Do not touch anything else in that script (it also contains the ARCHID save/restore code, which must stay exactly as it is).
+- Both are fictional. If a value contains `'` or `\`, escape it with a backslash.
+- The folder panel shows the name as **CREATED BY**. Use a real name from the registers only if I tell you which employee; otherwise ask me. Never invent an ID for them.
+- New folders get the same field: `createdBy: "Employee Name"` in their `FOLDERS` entry (optional).
+- After changing the code, check it by opening the folder, typing the code, pressing Enter, then pressing ENTER again.
