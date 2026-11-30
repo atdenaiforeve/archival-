@@ -5,6 +5,20 @@ window.ARCHIVAL_DATA = {
   },
   "folders": [
     {
+      "code": "FARB-DOC-011",
+      "name": "FARB PLANS",
+      "created": "2015",
+      "series": "FACILITY PLANS",
+      "summary": "Original requests and proposals concerning the development of the central facility.",
+      "password": "2806",
+      "files": [
+        { "title": "FARB-001 // CENTRAL FACILITY — INITIAL DEVELOPMENT PROPOSAL", "href": "files/central-facility-initial-development-proposal.html", "details": "PROPOSAL · 2015" },
+        { "title": "FARB-002 // REQUEST FOR CENTRAL FACILITY DEVELOPMENT", "href": "files/central-facility-development-request.html", "details": "REQUEST · 2015" }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
       "code": "FARB-DOC-010",
       "name": "INTERNAL INCIDENT REPORTS",
       "created": "2024",
