@@ -294,14 +294,33 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  const list = document.getElementById('docFileList');
  const meta = document.getElementById('docDialogMeta');
  let opener = null, current = null;
- /* Remembered unlocks (this browser only; fictional passwords). Changing a folder's password locks it again. */
- const KEY = 'archival-folder-unlocks';
- const stamp = f => { let h = 5381; const t = f.code + '|' + String(f.password); for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); };
- const loadUnlocks = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
- const saveUnlocks = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } };
- const remember = f => { const o = loadUnlocks(); o[f.code] = stamp(f); saveUnlocks(o); };
- const forget = f => { const o = loadUnlocks(); delete o[f.code]; saveUnlocks(o); };
- const isRemembered = f => loadUnlocks()[f.code] === stamp(f);
+ /* Folder unlocks are stored in the visitor's ARCHID profile, never as passwords. */
+ const progressKey = f => 'written-records:folder:' + f.code;
+ let profileProgress = {};
+ const progressReady = (async () => {
+  if (!window.ARCHID) throw new Error('ARCHID is unavailable.');
+  await window.ARCHID.ready;
+  if (window.ARCHID.state !== 'ready') throw new Error('ARCHID profile is not connected.');
+  profileProgress = await window.ARCHID.getProgress();
+  FOLDERS.forEach(f => {
+   const saved = profileProgress[progressKey(f)];
+   if (f.password && saved && saved.unlocked === true) {
+    f.unlockedNow = true;
+    if (f.lockEl) f.lockEl.textContent = '\u25a3 ACCESS GRANTED';
+   }
+  });
+  return true;
+ })().catch(error => {
+  console.warn('[ARCHID] Folder unlocks could not be restored:', error);
+  return false;
+ });
+ async function saveFolderUnlock(f, unlocked) {
+  if (!window.ARCHID) throw new Error('ARCHID device identity is unavailable.');
+  await window.ARCHID.ready;
+  if (window.ARCHID.state !== 'ready') throw new Error('ARCHID profile is not connected.');
+  await window.ARCHID.saveProgress(progressKey(f), { unlocked: !!unlocked });
+  profileProgress[progressKey(f)] = { unlocked: !!unlocked };
+ }
  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
  const locked = document.getElementById('docLocked'), unlocked = document.getElementById('docUnlocked');
  const pw = document.getElementById('docPassword'), fb = document.getElementById('docFeedback'), granted = document.getElementById('docGranted');
@@ -391,15 +410,26 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  }
  const confirmBtn = document.getElementById('docConfirm');
  let passed = false;
- function confirm() {
+ async function confirm() {
   if (!current) return;
-  if (passed) { showFiles(current); return; }          // second press (ENTER) opens the folder
-  if (pw.value === String(current.password)) {          // exact match: any length, any characters
-   passed = true; current.unlockedNow = true; remember(current);
-   fb.textContent = 'ACCESS GRANTED'; fb.className = 'feedback ok';
-   pw.readOnly = true; confirmBtn.textContent = 'ENTER'; confirmBtn.focus();
-   const st = document.getElementById('docStatusCell'); if (st) st.textContent = 'OPEN';
-   const lock = current.lockEl; if (lock) lock.textContent = '\u25a3 ACCESS GRANTED';
+  if (passed) { showFiles(current); return; }
+  if (pw.value === String(current.password)) {
+   const target = current;
+   pw.readOnly = true; confirmBtn.disabled = true; confirmBtn.textContent = 'SAVING…';
+   try {
+    await saveFolderUnlock(target, true);
+    target.unlockedNow = true; passed = true;
+    fb.textContent = 'ACCESS GRANTED · SAVED TO ARCHID PROFILE'; fb.className = 'feedback ok';
+    const st = document.getElementById('docStatusCell'); if (st) st.textContent = 'OPEN';
+    if (target.lockEl) target.lockEl.textContent = '\u25a3 ACCESS GRANTED';
+   } catch (error) {
+    console.warn('[ARCHID] Folder unlock save failed:', error);
+    target.unlockedNow = true; passed = true;
+    fb.textContent = 'ACCESS GRANTED · PROFILE SAVE FAILED — THIS UNLOCK WILL NOT BE REMEMBERED'; fb.className = 'feedback denied';
+    const st = document.getElementById('docStatusCell'); if (st) st.textContent = 'OPEN';
+   } finally {
+    confirmBtn.disabled = false; confirmBtn.textContent = 'ENTER'; pw.readOnly = true; confirmBtn.focus();
+   }
   } else {
    fb.textContent = 'ACCESS DENIED'; fb.className = 'feedback denied';
    pw.value = ''; pw.focus();
@@ -407,11 +437,18 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  }
  const showBtn = document.getElementById('docShow');
  showBtn.addEventListener('click', () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; showBtn.textContent = show ? 'HIDE' : 'SHOW'; });
- document.getElementById('docRelock').addEventListener('click', () => {
+ document.getElementById('docRelock').addEventListener('click', async () => {
   if (!current) return;
-  forget(current); current.unlockedNow = false;
-  if (current.lockEl) current.lockEl.textContent = '\u25a3 PASSWORD REQUIRED';
-  openFolder(current, opener);
+  const target = current, button = document.getElementById('docRelock');
+  button.disabled = true; button.textContent = 'LOCKING…';
+  let saved = false;
+  try { await saveFolderUnlock(target, false); saved = true; }
+  catch (error) { console.warn('[ARCHID] Folder relock save failed:', error); }
+  target.unlockedNow = false;
+  if (target.lockEl) target.lockEl.textContent = '\u25a3 PASSWORD REQUIRED';
+  openFolder(target, opener);
+  if (!saved) { fb.textContent = 'LOCKED ON THIS VISIT · CLOUD SAVE FAILED — PREVIOUS SAVED ACCESS MAY RESTORE'; fb.className = 'feedback denied'; }
+  button.disabled = false; button.textContent = 'LOCK AGAIN';
  });
  document.getElementById('docConfirm').addEventListener('click', confirm);
  document.getElementById('docTabFiles').addEventListener('click', () => tab('files'));
@@ -424,7 +461,6 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  document.getElementById('docDialogBack').addEventListener('click', close);
  section.hidden = false;
  FOLDERS.forEach(f => {
-  if (f.password && isRemembered(f)) f.unlockedNow = true;
   const b = el('button', 'folder'); b.type = 'button';
   const top = el('span', 'f-top');
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon f-icon'); icon.setAttribute('aria-hidden', 'true');
@@ -434,8 +470,11 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
   const det = el('span', 'folder-card-detail', (f.created ? 'CREATED ' + f.created + ' \u00b7 ' : '') + (f.summary || '')); det.style.display = 'block'; mid.appendChild(det);
   const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String((f.files || []).length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
   b.append(top, mid, foot);
-  b.addEventListener('click', () => openFolder(f, b));
+  b.addEventListener('click', async () => { await progressReady; openFolder(f, b); });
   grid.appendChild(b);
+ });
+ progressReady.then(() => {
+  FOLDERS.forEach(f => { if (f.lockEl) f.lockEl.textContent = f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'; });
  });
  document.getElementById('filedCount').textContent = 'FOLDERS // ' + pad(FOLDERS.length);
  document.getElementById('docDialogClose').addEventListener('click', close);
