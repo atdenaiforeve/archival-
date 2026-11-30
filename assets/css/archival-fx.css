@@ -439,3 +439,10 @@ img, svg, video, canvas { max-width: 100%; }
 .doc-body p { margin: 0 0 14px; }
 .doc-body ul, .doc-body ol { margin: 0 0 14px 1.2em; padding: 0; }
 .doc-body .redact { background: #000; color: #000; outline: 1px solid #33474e; border-radius: 1px; user-select: none; }
+
+/* ---- Filed-folder access prompt ---- */
+.feedback.ok { color: #5fe08a; font-weight: 700; letter-spacing: .12em; }
+.feedback.denied { color: #ff6b61; font-weight: 700; letter-spacing: .12em; }
+.doc-granted { margin: 0 0 12px; color: #5fe08a; font-weight: 700; letter-spacing: .14em; font-size: 13px; }
+#docDialog .dialog-head { justify-content: flex-start; }
+#docDialog .dialog-head .dialog-label { flex: 1; }

@@ -47,6 +47,7 @@ const FOLDERS = [
     created: "2022",
     series: "INCIDENT REPORTS",
     summary: "Reports filed after containment events.",
+    password: "4821",
     files: [
       { title: "FARB-INC-0417 // CONTAINMENT INCIDENT REPORT", href: "files/incident-report-0417.html", details: "REPORT · 2022" },
       { title: "FARB-INC-0418 // FOLLOW-UP REVIEW",            href: "files/incident-review-0418.html", details: "REPORT · 2022" }
@@ -54,6 +55,8 @@ const FOLDERS = [
   { code: "FARB-DOC-011", name: "…", created: "…", series: "…", summary: "…", files: [ … ] }
 ];
 ```
+
+**Passwords (fake, for atmosphere only).** Add `password: "…"` to a folder to lock it. Clicking the folder opens a small panel showing the date created, folder name, file count and a password box with a CONFIRM button (Enter also works). A wrong password shows a red **ACCESS DENIED** and stays locked; the right one shows a green **ACCESS GRANTED** and then lists the files. The back arrow (top left) closes the panel if the wrong folder was clicked. Leave `password` out and the folder opens straight away. Passwords can be any text, e.g. a 4-digit code or a word. They are stored in plain text in the page, so never reuse a real password. Do not reuse the personnel folder's real access code.
 
 Folder codes go `FARB-DOC-010`, `011`, `012`… (the existing locked personnel folder is `FARB-PER-001`; leave it alone).
 
@@ -113,4 +116,4 @@ Home page (`index.html`) shows static text on the three folder cards (e.g. `8 fi
 
 ## PROMPT (paste this into ChatGPT, then add your request)
 
-> I run a fictional government records website called ARCHIVAL. Use the instruction sheet I pasted. I will tell you how many folders and documents to make. For each document, give me the complete finished `.html` file (copy of `written-record.html` with every placeholder filled in and the body text written out in an official, dry, records-office tone), the file name to save it as in `documents/files/`, and then one ready-to-paste `FOLDERS` list block that references all the files. Make every code unique and sequential. Never spell out what FARB stands for. Do not change existing records or any code besides what the sheet says. My request: …
+> I run a fictional government records website called ARCHIVAL. Use the instruction sheet I pasted. I will tell you how many folders and documents to make. For each document, give me the complete finished `.html` file (copy of `written-record.html` with every placeholder filled in and the body text written out in an official, dry, records-office tone), the file name to save it as in `documents/files/`, and then one ready-to-paste `FOLDERS` list block that references all the files, giving each folder a different `password` (and tell me what each password is). Make every code unique and sequential. Never spell out what FARB stands for. Do not change existing records or any code besides what the sheet says. My request: …
