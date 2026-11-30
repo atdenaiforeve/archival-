@@ -432,3 +432,10 @@ img, svg, video, canvas { max-width: 100%; }
 }
 
 
+
+/* ---- Written record text pages ---- */
+.doc-body { padding: 22px clamp(16px, 3vw, 34px); font-family: var(--serif); font-size: 17px; line-height: 1.75; color: var(--text); max-width: 78ch; }
+.doc-body h2 { font-size: 20px; margin: 26px 0 8px; letter-spacing: .02em; }
+.doc-body p { margin: 0 0 14px; }
+.doc-body ul, .doc-body ol { margin: 0 0 14px 1.2em; padding: 0; }
+.doc-body .redact { background: #000; color: #000; outline: 1px solid #33474e; border-radius: 1px; user-select: none; }

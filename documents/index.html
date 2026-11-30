@@ -63,6 +63,10 @@
 </button>
 </div>
 </section>
+<section aria-labelledby="filed-title" id="filedSection" hidden>
+<div class="section-head"><h2 id="filed-title">Filed folders</h2><span class="note" id="filedCount">FOLDERS // 000</span></div>
+<div class="folders" id="docFolders"></div>
+</section>
 <div style="height:22px"></div>
 <p class="notice"><strong>RECORDS DIVISION NOTICE</strong> — Folder access is restricted. Directory metadata is visible in the catalogue; record contents require the assigned access phrase.</p>
 <section class="panel" aria-label="Device identity and save status">
@@ -106,6 +110,16 @@
 </ul>
 <p class="no-match" id="noMatch" hidden>No files match that filter.</p>
 </div>
+</div>
+</div>
+</div>
+
+<div class="overlay" id="docDialog" role="dialog" aria-modal="true" aria-labelledby="docDialogTitle">
+<div class="dialog">
+<div class="dialog-head"><span class="dialog-label" id="docDialogTitle">FOLDER</span><button class="close" id="docDialogClose" type="button" aria-label="Close">&times;</button></div>
+<div class="dialog-body">
+<div class="meta-grid" id="docDialogMeta"></div>
+<ul class="file-list" id="docFileList"></ul>
 </div>
 </div>
 </div>
@@ -244,5 +258,60 @@
 </script>
 <script src="../assets/js/archival-fx.js"></script>
 <script src="../assets/js/archival-ui.js"></script>
+<script>
+/* Filing written records: add a folder to FOLDERS (see _templates/README-FOR-CHATGPT.md).
+   { code:"FARB-DOC-010", name:"FOLDER NAME", created:"2027", series:"MEMORANDA", summary:"one line",
+     files:[ { title:"DOCUMENT TITLE", href:"files/document-slug.html", details:"MEMO · 2027" } ] }
+   Leave FOLDERS empty to show nothing. */
+(() => {
+ const FOLDERS = [];
+ if (!FOLDERS.length) return;
+ const pad = n => String(n).padStart(3, '0');
+ const section = document.getElementById('filedSection');
+ const grid = document.getElementById('docFolders');
+ const box = document.getElementById('docDialog');
+ const list = document.getElementById('docFileList');
+ const meta = document.getElementById('docDialogMeta');
+ let opener = null;
+ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+ function close() { box.classList.remove('open'); if (opener) opener.focus(); }
+ function openFolder(f, trigger) {
+  opener = trigger;
+  document.getElementById('docDialogTitle').textContent = 'FOLDER // ' + f.code;
+  meta.textContent = '';
+  [['FOLDER NAME', f.name], ['DATE CREATED', f.created || ''], ['RECORD SERIES', f.series || ''], ['FILES', String(f.files.length)]].forEach(([k, v]) => {
+   const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', '', v)); meta.appendChild(c);
+  });
+  list.textContent = '';
+  f.files.forEach(file => {
+   const li = el('li'); const a = el('a', 'file-row'); a.href = file.href;
+   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon'); icon.setAttribute('aria-hidden', 'true');
+   const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-doc'); icon.appendChild(use);
+   const d = el('div'); d.append(el('div', 'file-title', file.title), el('div', 'file-details', file.details || ''));
+   a.append(icon, d, el('span', 'file-status', 'OPEN \u2197')); li.appendChild(a); list.appendChild(li);
+  });
+  box.classList.add('open');
+  document.getElementById('docDialogClose').focus();
+ }
+ section.hidden = false;
+ FOLDERS.forEach(f => {
+  const b = el('button', 'folder'); b.type = 'button';
+  const top = el('span', 'f-top');
+  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon f-icon'); icon.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-doc'); icon.appendChild(use);
+  top.append(icon, el('span', 'f-code', f.code));
+  const mid = el('span'); mid.append(el('span', 'f-name', f.name));
+  const det = el('span', 'folder-card-detail', (f.created ? 'CREATED ' + f.created + ' \u00b7 ' : '') + (f.summary || '')); det.style.display = 'block'; mid.appendChild(det);
+  const foot = el('span', 'f-meta'); const n = el('span'); n.append(el('strong', '', String(f.files.length)), document.createTextNode(' files catalogued')); foot.appendChild(n);
+  b.append(top, mid, foot);
+  b.addEventListener('click', () => openFolder(f, b));
+  grid.appendChild(b);
+ });
+ document.getElementById('filedCount').textContent = 'FOLDERS // ' + pad(FOLDERS.length);
+ document.getElementById('docDialogClose').addEventListener('click', close);
+ box.addEventListener('click', e => { if (e.target === box) close(); });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });
+})();
+</script>
 </body>
 </html>
