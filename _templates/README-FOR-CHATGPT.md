@@ -69,7 +69,7 @@ window.ARCHIVAL_DATA = {
 | `employeesFiles` | For big lists: text files in `documents/files/` (section C). Optional. A folder can have `employees`, `employeesFiles`, both or neither. |
 
 ### What the visitor sees
-Click a folder: a small panel shows date created, name, number of files, **created by**, and a password box. Wrong password = red ACCESS DENIED. Right password (Confirm or Enter key) = green ACCESS GRANTED and the button becomes **ENTER**; pressing it opens the folder. A back arrow closes the panel. Inside there are **FILES** and **EMPLOYEES** buttons. The employee area shows each name with `MADE <date>`, a filter box, and 100 names per page.
+Click a folder: a small panel shows date created, name, number of files, **created by**, and a password box. Wrong password = red ACCESS DENIED. Right password (Confirm or Enter key) = green ACCESS GRANTED and the button becomes **ENTER**; pressing it opens the folder. A back arrow closes the panel. The browser remembers a correct password, so next time that folder opens straight into its contents with no login screen (a LOCK AGAIN button puts the lock back). Changing a folder's `password` in the data file locks it again for everyone. Inside there are **FILES** and **EMPLOYEES** buttons. The employee area shows each name with `MADE <date>`, a filter box, and 100 names per page.
 
 To **add** folders, add more `{ ... }` objects inside `"folders"` (comma between them). Never delete or edit existing folders unless I say so.
 

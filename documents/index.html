@@ -127,7 +127,7 @@
 <p class="feedback" id="docFeedback" aria-live="polite"></p>
 </div>
 <div id="docUnlocked" hidden>
-<p class="doc-granted" id="docGranted">ACCESS GRANTED</p>
+<div class="doc-grantedrow"><p class="doc-granted" id="docGranted">ACCESS GRANTED</p><button class="btn quiet" type="button" id="docRelock">LOCK AGAIN</button></div>
 <div class="doc-tabs" id="docTabs" role="tablist" hidden><button class="btn quiet active" type="button" id="docTabFiles" role="tab" aria-selected="true">FILES</button><button class="btn quiet" type="button" id="docTabEmp" role="tab" aria-selected="false">EMPLOYEES</button></div>
 <ul class="file-list" id="docFileList"></ul>
 <div id="docEmpPanel" hidden>
@@ -294,6 +294,14 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  const list = document.getElementById('docFileList');
  const meta = document.getElementById('docDialogMeta');
  let opener = null, current = null;
+ /* Remembered unlocks (this browser only; fictional passwords). Changing a folder's password locks it again. */
+ const KEY = 'archival-folder-unlocks';
+ const stamp = f => { let h = 5381; const t = f.code + '|' + String(f.password); for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h); };
+ const loadUnlocks = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+ const saveUnlocks = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } };
+ const remember = f => { const o = loadUnlocks(); o[f.code] = stamp(f); saveUnlocks(o); };
+ const forget = f => { const o = loadUnlocks(); delete o[f.code]; saveUnlocks(o); };
+ const isRemembered = f => loadUnlocks()[f.code] === stamp(f);
  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
  const locked = document.getElementById('docLocked'), unlocked = document.getElementById('docUnlocked');
  const pw = document.getElementById('docPassword'), fb = document.getElementById('docFeedback'), granted = document.getElementById('docGranted');
@@ -373,7 +381,7 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
    const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', k === 'ACCESS STATUS' ? 'status' : '', v)); if (k === 'ACCESS STATUS') c.lastChild.id = 'docStatusCell'; meta.appendChild(c);
   });
   fb.textContent = ''; fb.className = 'feedback'; pw.value = ''; pw.readOnly = false; pw.type = 'password'; showBtn.textContent = 'SHOW'; confirmBtn.textContent = 'CONFIRM'; passed = false;
-  granted.hidden = !f.password;
+  granted.parentElement.hidden = !f.password;
   if (f.password && !f.unlockedNow) {
    locked.hidden = false; unlocked.hidden = true;
    document.getElementById('docStamp').textContent = 'RESTRICTED ACCESS'; document.getElementById('docStamp').classList.remove('granted');
@@ -387,7 +395,7 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
   if (!current) return;
   if (passed) { showFiles(current); return; }          // second press (ENTER) opens the folder
   if (pw.value === String(current.password)) {          // exact match: any length, any characters
-   passed = true; current.unlockedNow = true;
+   passed = true; current.unlockedNow = true; remember(current);
    fb.textContent = 'ACCESS GRANTED'; fb.className = 'feedback ok';
    pw.readOnly = true; confirmBtn.textContent = 'ENTER'; confirmBtn.focus();
    const st = document.getElementById('docStatusCell'); if (st) st.textContent = 'OPEN';
@@ -399,6 +407,12 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  }
  const showBtn = document.getElementById('docShow');
  showBtn.addEventListener('click', () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; showBtn.textContent = show ? 'HIDE' : 'SHOW'; });
+ document.getElementById('docRelock').addEventListener('click', () => {
+  if (!current) return;
+  forget(current); current.unlockedNow = false;
+  if (current.lockEl) current.lockEl.textContent = '\u25a3 PASSWORD REQUIRED';
+  openFolder(current, opener);
+ });
  document.getElementById('docConfirm').addEventListener('click', confirm);
  document.getElementById('docTabFiles').addEventListener('click', () => tab('files'));
  document.getElementById('docTabEmp').addEventListener('click', () => { tab('emp'); document.getElementById('docEmpFilter').focus(); });
@@ -410,6 +424,7 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  document.getElementById('docDialogBack').addEventListener('click', close);
  section.hidden = false;
  FOLDERS.forEach(f => {
+  if (f.password && isRemembered(f)) f.unlockedNow = true;
   const b = el('button', 'folder'); b.type = 'button';
   const top = el('span', 'f-top');
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon f-icon'); icon.setAttribute('aria-hidden', 'true');
@@ -417,7 +432,7 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
   top.append(icon, el('span', 'f-code', f.code));
   const mid = el('span'); mid.append(el('span', 'f-name', f.name));
   const det = el('span', 'folder-card-detail', (f.created ? 'CREATED ' + f.created + ' \u00b7 ' : '') + (f.summary || '')); det.style.display = 'block'; mid.appendChild(det);
-  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String((f.files || []).length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
+  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String((f.files || []).length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
   b.append(top, mid, foot);
   b.addEventListener('click', () => openFolder(f, b));
   grid.appendChild(b);
