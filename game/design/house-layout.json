@@ -1,0 +1,298 @@
+{
+  "project": "Browser 3D Game — House Prototype",
+  "version": 1,
+  "status": "design-only-not-loaded",
+  "units": "metres",
+  "coordinateSystem": "origin at south-west outside corner; X east, Z north; Y up",
+  "building": {
+    "type": "single-storey detached house",
+    "width": 14,
+    "depth": 11,
+    "wallHeight": 2.7,
+    "exteriorWallThickness": 0.2,
+    "interiorWallThickness": 0.12,
+    "roof": "not modelled in first interior prototype"
+  },
+  "floors": [
+    {
+      "id": "ground",
+      "elevation": 0,
+      "loaded": false,
+      "rooms": [
+        {
+          "id": "living-dining",
+          "name": "Living / Dining",
+          "bounds": {
+            "x": 0,
+            "z": 0,
+            "width": 6.2,
+            "depth": 6.1
+          },
+          "floor": "timber",
+          "furniture": [
+            "sofa",
+            "coffee-table",
+            "tv-unit",
+            "dining-table",
+            "4-dining-chairs"
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Kitchen",
+          "bounds": {
+            "x": 6.2,
+            "z": 0,
+            "width": 4.1,
+            "depth": 3.6
+          },
+          "floor": "tile",
+          "furniture": [
+            "kitchen-counter-run",
+            "sink",
+            "oven",
+            "refrigerator",
+            "small-table"
+          ]
+        },
+        {
+          "id": "laundry",
+          "name": "Laundry",
+          "bounds": {
+            "x": 10.3,
+            "z": 0,
+            "width": 3.7,
+            "depth": 2.4
+          },
+          "floor": "tile",
+          "furniture": [
+            "washing-machine",
+            "laundry-sink",
+            "storage-cabinet"
+          ]
+        },
+        {
+          "id": "bedroom-1",
+          "name": "Bedroom 1",
+          "bounds": {
+            "x": 0,
+            "z": 6.1,
+            "width": 4.5,
+            "depth": 4.9
+          },
+          "floor": "carpet",
+          "furniture": [
+            "double-bed",
+            "two-bedside-tables",
+            "wardrobe",
+            "dresser"
+          ]
+        },
+        {
+          "id": "bedroom-2",
+          "name": "Bedroom 2",
+          "bounds": {
+            "x": 4.5,
+            "z": 6.1,
+            "width": 3.5,
+            "depth": 4.9
+          },
+          "floor": "carpet",
+          "furniture": [
+            "single-bed",
+            "bedside-table",
+            "wardrobe",
+            "desk",
+            "chair"
+          ]
+        },
+        {
+          "id": "hallway",
+          "name": "Hallway",
+          "bounds": {
+            "x": 8,
+            "z": 3.6,
+            "width": 2.3,
+            "depth": 7.4
+          },
+          "floor": "timber",
+          "furniture": [
+            "hall-console"
+          ]
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom",
+          "bounds": {
+            "x": 10.3,
+            "z": 2.4,
+            "width": 3.7,
+            "depth": 3.3
+          },
+          "floor": "tile",
+          "furniture": [
+            "shower",
+            "bathroom-basin",
+            "mirror",
+            "towel-rail"
+          ]
+        },
+        {
+          "id": "toilet",
+          "name": "Separate Toilet",
+          "bounds": {
+            "x": 10.3,
+            "z": 5.7,
+            "width": 1.6,
+            "depth": 2
+          },
+          "floor": "tile",
+          "furniture": [
+            "toilet",
+            "toilet-roll-holder"
+          ]
+        },
+        {
+          "id": "linen-storage",
+          "name": "Linen Storage",
+          "bounds": {
+            "x": 11.9,
+            "z": 5.7,
+            "width": 2.1,
+            "depth": 2
+          },
+          "floor": "timber",
+          "furniture": [
+            "linen-cupboard"
+          ]
+        },
+        {
+          "id": "entry",
+          "name": "Entry",
+          "bounds": {
+            "x": 8,
+            "z": 0,
+            "width": 2.3,
+            "depth": 3.6
+          },
+          "floor": "tile",
+          "furniture": [
+            "shoe-cabinet"
+          ]
+        }
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "front-door",
+      "type": "exterior-door",
+      "wall": "south",
+      "position": 9.15,
+      "width": 0.95,
+      "connects": [
+        "outside",
+        "entry"
+      ]
+    },
+    {
+      "id": "living-bedroom1",
+      "type": "interior-door",
+      "wall": "between-living-dining-and-bedroom-1",
+      "position": 2,
+      "width": 0.82
+    },
+    {
+      "id": "living-bedroom2",
+      "type": "interior-door",
+      "wall": "between-living-dining-and-bedroom-2",
+      "position": 5.4,
+      "width": 0.82
+    },
+    {
+      "id": "hall-bathroom",
+      "type": "interior-door",
+      "wall": "between-hallway-and-bathroom",
+      "position": 11,
+      "width": 0.78
+    },
+    {
+      "id": "hall-toilet",
+      "type": "interior-door",
+      "wall": "between-hallway-and-toilet",
+      "position": 6.4,
+      "width": 0.72
+    },
+    {
+      "id": "hall-laundry",
+      "type": "interior-door",
+      "wall": "between-hallway-and-laundry",
+      "position": 12.2,
+      "width": 0.78
+    },
+    {
+      "id": "kitchen-laundry",
+      "type": "interior-door",
+      "wall": "between-kitchen-and-laundry",
+      "position": 11,
+      "width": 0.78
+    }
+  ],
+  "windows": [
+    {
+      "id": "living-front-window",
+      "wall": "south",
+      "position": 2.6,
+      "width": 2
+    },
+    {
+      "id": "living-west-window",
+      "wall": "west",
+      "position": 3,
+      "width": 1.8
+    },
+    {
+      "id": "bedroom1-west-window",
+      "wall": "west",
+      "position": 8,
+      "width": 1.6
+    },
+    {
+      "id": "bedroom2-north-window",
+      "wall": "north",
+      "position": 6,
+      "width": 1.6
+    },
+    {
+      "id": "kitchen-east-window",
+      "wall": "east",
+      "position": 1.6,
+      "width": 1.3
+    },
+    {
+      "id": "bathroom-east-window",
+      "wall": "east",
+      "position": 4.2,
+      "width": 0.7
+    },
+    {
+      "id": "laundry-east-window",
+      "wall": "east",
+      "position": 1,
+      "width": 0.8
+    }
+  ],
+  "futureBasement": {
+    "status": "reserved-design-only-not-loaded",
+    "includeInFirstBuild": false,
+    "notes": "Do not generate stairs, basement geometry, or basement scene in the first prototype. Revisit only after the ground-floor house is approved."
+  },
+  "firstBuildRequirements": [
+    "procedural geometry from this layout",
+    "simple placeholder materials",
+    "walkable room connections",
+    "basic collision",
+    "no external paid asset credits",
+    "do not modify or load from the existing ARCHIVAL website"
+  ]
+}
