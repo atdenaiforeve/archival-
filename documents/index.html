@@ -93,7 +93,7 @@
 </div>
 <div id="lockedPanel">
 <label class="field" for="folderPassword">ENTER DIRECTORY ACCESS CODE</label>
-<div class="password-row"><input id="folderPassword" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter access code" aria-label="Directory access code"><button class="btn" id="unlockButton" type="button">UNLOCK DIRECTORY</button></div>
+<div class="password-row"><input id="folderPassword" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter access code" aria-label="Directory access code"><button class="btn" id="unlockButton" type="button">UNLOCK DIRECTORY</button></div>
 <p class="feedback" id="feedback" aria-live="polite"></p>
 </div>
 <div class="unlocked" id="unlockedPanel">
@@ -127,7 +127,13 @@
 </div>
 <div id="docUnlocked" hidden>
 <p class="doc-granted" id="docGranted">ACCESS GRANTED</p>
+<div class="doc-tabs" id="docTabs" role="tablist" hidden><button class="btn quiet active" type="button" id="docTabFiles" role="tab" aria-selected="true">FILES</button><button class="btn quiet" type="button" id="docTabEmp" role="tab" aria-selected="false">EMPLOYEES</button></div>
 <ul class="file-list" id="docFileList"></ul>
+<div id="docEmpPanel" hidden>
+<div class="list-tools"><span class="heading">EMPLOYEES</span><label class="search grow" for="docEmpFilter"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Filter employees</span><input id="docEmpFilter" type="search" placeholder="Filter by name" autocomplete="off"></label><span class="heading" id="docEmpCount"></span></div>
+<ul class="emp-list" id="docEmpList"></ul>
+<p class="no-match" id="docEmpNone" hidden>No employees match that filter.</p>
+</div>
 </div>
 </div>
 </div>
@@ -270,7 +276,8 @@
 <script>
 /* Filing written records: add a folder to FOLDERS (see _templates/README-FOR-CHATGPT.md).
    { code:"FARB-DOC-010", name:"FOLDER NAME", created:"2027", series:"MEMORANDA", summary:"one line", password:"1234",  // password optional; leave it out for an unlocked folder
-     files:[ { title:"DOCUMENT TITLE", href:"files/document-slug.html", details:"MEMO · 2027" } ] }
+     files:[ { title:"DOCUMENT TITLE", href:"files/document-slug.html", details:"MEMO · 2027" } ],
+     employees:[ { name:"Full Name", date:"2027-03-14", role:"Optional job title" } ] }   // employees optional
    Leave FOLDERS empty to show nothing. */
 (() => {
  const FOLDERS = [];
@@ -286,11 +293,38 @@
  const locked = document.getElementById('docLocked'), unlocked = document.getElementById('docUnlocked');
  const pw = document.getElementById('docPassword'), fb = document.getElementById('docFeedback'), granted = document.getElementById('docGranted');
  function close() { box.classList.remove('open'); if (opener) opener.focus(); }
+ function tab(name) {
+  const emp = name === 'emp';
+  document.getElementById('docTabFiles').classList.toggle('active', !emp);
+  document.getElementById('docTabEmp').classList.toggle('active', emp);
+  document.getElementById('docTabFiles').setAttribute('aria-selected', String(!emp));
+  document.getElementById('docTabEmp').setAttribute('aria-selected', String(emp));
+  list.hidden = emp; document.getElementById('docEmpPanel').hidden = !emp;
+ }
+ function paintEmployees(f, term) {
+  const ul = document.getElementById('docEmpList'); ul.textContent = '';
+  const t = (term || '').toLocaleLowerCase(); let n = 0;
+  (f.employees || []).forEach(e => {
+   if (t && !(e.name + ' ' + (e.role || '') + ' ' + (e.date || '')).toLocaleLowerCase().includes(t)) return;
+   n++;
+   const li = el('li', 'emp-row'); const who = el('div', 'emp-who'); who.append(el('span', 'emp-name', e.name));
+   if (e.role) who.append(el('span', 'emp-role', e.role));
+   li.append(who, el('span', 'emp-date', e.date ? 'MADE ' + e.date : ''));
+   ul.appendChild(li);
+  });
+  document.getElementById('docEmpCount').textContent = n + ' LISTED';
+  document.getElementById('docEmpNone').hidden = n > 0;
+ }
  function showFiles(f) {
   locked.hidden = true; unlocked.hidden = false;
-  document.getElementById('docStamp').textContent = 'ACCESS GRANTED';
+  const hasEmp = !!(f.employees && f.employees.length);
+  document.getElementById('docTabs').hidden = !hasEmp;
+  document.getElementById('docEmpFilter').value = '';
+  if (hasEmp) paintEmployees(f, '');
+  tab('files');
+  document.getElementById('docStamp').textContent = 'ACCESS GRANTED'; document.getElementById('docStamp').classList.add('granted');
   list.textContent = '';
-  f.files.forEach(file => {
+  (f.files || []).forEach(file => {
    const li = el('li'); const a = el('a', 'file-row'); a.href = file.href;
    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon'); icon.setAttribute('aria-hidden', 'true');
    const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-doc'); icon.appendChild(use);
@@ -302,14 +336,14 @@
   opener = trigger; current = f;
   document.getElementById('docDialogTitle').textContent = 'FOLDER // ' + f.code;
   meta.textContent = '';
-  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String(f.files.length)], ['ACCESS STATUS', f.password ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
+  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String((f.files || []).length)], ['ACCESS STATUS', f.password ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
    const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', '', v)); meta.appendChild(c);
   });
   fb.textContent = ''; fb.className = 'feedback'; pw.value = '';
   granted.hidden = !f.password;
   if (f.password && !f.unlockedNow) {
    locked.hidden = false; unlocked.hidden = true;
-   document.getElementById('docStamp').textContent = 'RESTRICTED ACCESS';
+   document.getElementById('docStamp').textContent = 'RESTRICTED ACCESS'; document.getElementById('docStamp').classList.remove('granted');
   } else showFiles(f);
   box.classList.add('open');
   (f.password && !f.unlockedNow ? pw : document.getElementById('docDialogClose')).focus();
@@ -328,6 +362,9 @@
   }
  }
  document.getElementById('docConfirm').addEventListener('click', confirm);
+ document.getElementById('docTabFiles').addEventListener('click', () => tab('files'));
+ document.getElementById('docTabEmp').addEventListener('click', () => { tab('emp'); document.getElementById('docEmpFilter').focus(); });
+ document.getElementById('docEmpFilter').addEventListener('input', e => { if (current) paintEmployees(current, e.target.value.trim()); });
  pw.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); confirm(); } });
  document.getElementById('docDialogBack').addEventListener('click', close);
  section.hidden = false;
@@ -339,7 +376,7 @@
   top.append(icon, el('span', 'f-code', f.code));
   const mid = el('span'); mid.append(el('span', 'f-name', f.name));
   const det = el('span', 'folder-card-detail', (f.created ? 'CREATED ' + f.created + ' \u00b7 ' : '') + (f.summary || '')); det.style.display = 'block'; mid.appendChild(det);
-  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String(f.files.length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
+  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String((f.files || []).length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
   b.append(top, mid, foot);
   b.addEventListener('click', () => openFolder(f, b));
   grid.appendChild(b);

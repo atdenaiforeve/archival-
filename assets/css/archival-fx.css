@@ -450,3 +450,17 @@ img, svg, video, canvas { max-width: 100%; }
 .scanband { will-change: transform; }
 .record-table tbody tr { contain: layout style; }
 .scroll-window { contain: content; }
+
+/* ---- Folder employees area ---- */
+.doc-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+.doc-tabs .btn { min-height: 40px; }
+.doc-tabs .btn.active { border-color: var(--cyan); color: var(--cyan-2); }
+.emp-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; max-height: min(46vh, 360px); overflow: auto; }
+.emp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--folder-edge); border-radius: var(--radius); background: linear-gradient(110deg, var(--folder-2), var(--folder)); }
+.emp-who { display: grid; gap: 2px; min-width: 0; }
+.emp-name { font-weight: 650; overflow-wrap: anywhere; }
+.emp-role { color: var(--text-2); font-size: 12.5px; }
+.emp-date { flex: none; color: var(--cyan-2); font-family: var(--mono); font-size: 12px; letter-spacing: .06em; }
+@media (max-width: 480px) { .emp-row { flex-direction: column; align-items: flex-start; gap: 4px; } }
+.file-list[hidden], .emp-list[hidden], #docEmpPanel[hidden], #docTabs[hidden] { display: none !important; }
+#docStamp.granted { color: #5fe08a !important; border-color: #5fe08a !important; }

@@ -48,6 +48,10 @@ const FOLDERS = [
     series: "INCIDENT REPORTS",
     summary: "Reports filed after containment events.",
     password: "4821",
+    employees: [
+      { name: "Full Name", date: "2022-03-14", role: "Optional job title" },
+      { name: "Another Name", date: "2022-04-01" }
+    ],
     files: [
       { title: "FARB-INC-0417 // CONTAINMENT INCIDENT REPORT", href: "files/incident-report-0417.html", details: "REPORT · 2022" },
       { title: "FARB-INC-0418 // FOLLOW-UP REVIEW",            href: "files/incident-review-0418.html", details: "REPORT · 2022" }
@@ -56,7 +60,9 @@ const FOLDERS = [
 ];
 ```
 
-**Passwords (fake, for atmosphere only).** Add `password: "…"` to a folder to lock it. Clicking the folder opens a small panel showing the date created, folder name, file count and a password box with a CONFIRM button (Enter also works). A wrong password shows a red **ACCESS DENIED** and stays locked; the right one shows a green **ACCESS GRANTED** and then lists the files. The back arrow (top left) closes the panel if the wrong folder was clicked. Leave `password` out and the folder opens straight away. Passwords can be any text, e.g. a 4-digit code or a word. They are stored in plain text in the page, so never reuse a real password. Do not reuse the personnel folder's real access code.
+**Employees area (optional).** Add an `employees` list to a folder and an **EMPLOYEES** button appears next to **FILES** once the folder is open. It shows a small scrollable list of names, each with the date that record was made (`MADE 2022-03-14`), and a filter box. `name` and `date` are what get shown; `role` is optional. A folder can have employees, files, or both. Use only names already given to you or ones I ask you to create; never reuse a name/ID from the existing registers for a different person.
+
+**Passwords (fake, for atmosphere only).** Add `password: "…"` to a folder to lock it. Clicking the folder opens a small panel showing the date created, folder name, file count and a password box with a CONFIRM button (Enter also works). A wrong password shows a red **ACCESS DENIED** and stays locked; the right one shows a green **ACCESS GRANTED** and then lists the files. The back arrow (top left) closes the panel if the wrong folder was clicked. Leave `password` out and the folder opens straight away. Passwords can be any text of any length (no 4-digit limit): a code, a word or a phrase. They are stored in plain text in the page, so never reuse a real password. Do not reuse the personnel folder's real access code.
 
 Folder codes go `FARB-DOC-010`, `011`, `012`… (the existing locked personnel folder is `FARB-PER-001`; leave it alone).
 
