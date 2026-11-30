@@ -122,7 +122,7 @@
 <div class="meta-grid" id="docDialogMeta"></div>
 <div id="docLocked">
 <label class="field" for="docPassword">ENTER FOLDER PASSWORD</label>
-<div class="password-row"><input id="docPassword" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter password" aria-label="Folder password"><button class="btn" id="docConfirm" type="button">CONFIRM</button></div>
+<div class="password-row"><input id="docPassword" type="password" autocomplete="off" maxlength="1000" autocapitalize="off" spellcheck="false" placeholder="Enter password" aria-label="Folder password"><button class="btn quiet" id="docShow" type="button" aria-label="Show or hide password">SHOW</button><button class="btn" id="docConfirm" type="button">CONFIRM</button></div>
 <p class="feedback" id="docFeedback" aria-live="polite"></p>
 </div>
 <div id="docUnlocked" hidden>
@@ -339,7 +339,7 @@
   [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String((f.files || []).length)], ['ACCESS STATUS', f.password ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
    const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', '', v)); meta.appendChild(c);
   });
-  fb.textContent = ''; fb.className = 'feedback'; pw.value = '';
+  fb.textContent = ''; fb.className = 'feedback'; pw.value = ''; pw.readOnly = false; pw.type = 'password'; showBtn.textContent = 'SHOW'; confirmBtn.textContent = 'CONFIRM'; passed = false;
   granted.hidden = !f.password;
   if (f.password && !f.unlockedNow) {
    locked.hidden = false; unlocked.hidden = true;
@@ -348,19 +348,23 @@
   box.classList.add('open');
   (f.password && !f.unlockedNow ? pw : document.getElementById('docDialogClose')).focus();
  }
+ const confirmBtn = document.getElementById('docConfirm');
+ let passed = false;
  function confirm() {
   if (!current) return;
-  if (pw.value.trim() === String(current.password)) {
+  if (passed) { showFiles(current); return; }          // second press (ENTER) opens the folder
+  if (pw.value === String(current.password)) {          // exact match: any length, any characters
+   passed = true; current.unlockedNow = true;
    fb.textContent = 'ACCESS GRANTED'; fb.className = 'feedback ok';
-   current.unlockedNow = true;
+   pw.readOnly = true; confirmBtn.textContent = 'ENTER'; confirmBtn.focus();
    const lock = current.lockEl; if (lock) lock.textContent = '\u25a3 ACCESS GRANTED';
-   const f = current;
-   setTimeout(() => { if (current === f && box.classList.contains('open')) showFiles(f); }, 900);
   } else {
    fb.textContent = 'ACCESS DENIED'; fb.className = 'feedback denied';
    pw.value = ''; pw.focus();
   }
  }
+ const showBtn = document.getElementById('docShow');
+ showBtn.addEventListener('click', () => { const show = pw.type === 'password'; pw.type = show ? 'text' : 'password'; showBtn.textContent = show ? 'HIDE' : 'SHOW'; });
  document.getElementById('docConfirm').addEventListener('click', confirm);
  document.getElementById('docTabFiles').addEventListener('click', () => tab('files'));
  document.getElementById('docTabEmp').addEventListener('click', () => { tab('emp'); document.getElementById('docEmpFilter').focus(); });
