@@ -12,8 +12,8 @@ window.ARCHIVAL_DATA = {
       "summary": "Original requests and proposals concerning the development of the central facility.",
       "password": "2806",
       "files": [
-        { "title": "FARB-001 // CENTRAL FACILITY — INITIAL DEVELOPMENT PROPOSAL", "href": "files/central-facility-initial-development-proposal.html", "details": "PROPOSAL · 2015" },
-        { "title": "FARB-002 // REQUEST FOR CENTRAL FACILITY DEVELOPMENT", "href": "files/central-facility-development-request.html", "details": "REQUEST · 2015" }
+        { "title": "FARB-001 // REQUEST FOR CENTRAL FACILITY DEVELOPMENT", "href": "files/central-facility-initial-development-proposal.html", "details": "PROPOSAL · 2015" },
+        { "title": "FARB-002 // CENTRAL FACILITY — DEVELOPMENT COMMENCEMENT", "href": "files/central-facility-development-commencement.html", "details": "PROGRESS REPORT · 2015" }
       ],
       "employees": [],
       "employeesFiles": []
