@@ -58,6 +58,35 @@ box(4.7,H,T,2.35,H/2,0,mats.wall);box(3.95,H,T,12.025,H/2,0,mats.wall);
 box(.12,H,7.4,8,H/2,7.3,mats.wall);box(2.3,H,.12,9.15,H/2,3.6,mats.wall);
 box(3.7,H,.12,12.15,H/2,2.4,mats.wall);box(3.7,H,.12,12.15,H/2,5.7,mats.wall);
 box(1.6,H,.12,11.1,H/2,7.7,mats.wall);box(.12,H,2,11.9,H/2,6.7,mats.wall);
+// Bedroom separation: full-height walls with proper door openings to the living/dining area.
+function bedroomDoorX(x,z,width=.9,opensInto="bedroom"){
+  const hinge=x-width/2;
+  // Door frame: two jambs and a lintel, leaving a walkable opening.
+  box(.09,H,.12,hinge,H/2,z,mats.trim);
+  box(.09,H,.12,hinge+width,H/2,z,mats.trim);
+  box(width+.09,.12,.16,x,H-.06,z,mats.trim);
+  // Door leaf is shown partly open, rather than blocking the doorway.
+  const leaf=box(width,.055,.045,hinge+width/2,1.05,z,mats.wood);
+  leaf.rotation.y=opensInto==="bedroom"?-.95:.95;
+}
+function wallAcrossZ(x1,x2,z){
+  if(x2>x1)box(x2-x1,H,T,(x1+x2)/2,H/2,z,mats.wall);
+}
+// Continuous partition between the bedrooms and living/dining, with two doorways.
+wallAcrossZ(0,1.8,6.1);
+wallAcrossZ(2.7,5.8,6.1);
+wallAcrossZ(6.7,8,6.1);
+bedroomDoorX(2.25,6.1,.9,"bedroom");
+bedroomDoorX(6.25,6.1,.9,"bedroom");
+// Separate Bedroom 1 and Bedroom 2, with an internal doorway between them.
+box(.12, H, 2.25, 4.5, H/2, 7.225, mats.wall);
+box(.12, H, 1.65, 4.5, H/2, 10.175, mats.wall);
+bedroomDoorX(4.5,9.0,.9,"bedroom");
+// Bedroom 2 also needs a doorway into the hallway; the opening is in the east partition.
+box(.12,H,1.6,8,H/2,6.9,mats.wall);
+box(.12,H,3.8,8,H/2,9.1,mats.wall);
+const hallDoor=box(.055,2.05,.9,8,1.05,8.0,mats.wood);
+hallDoor.rotation.y=Math.PI/2;
 // Doors as simple open gaps are represented by floor openings; window glass panels.
 function windowPanel(x,y,z,w,h,rot=0){const o=box(w,h,.07,x,y,z,mats.glass,false);o.rotation.y=rot;return o}
 windowPanel(2.6,1.65,0,2,1.05);windowPanel(0,1.65,3,1.8,1.05,Math.PI/2);windowPanel(0,1.65,8,1.6,1.05,Math.PI/2);windowPanel(6,1.65,10.99,1.6,1.05);windowPanel(14,1.65,1.6,1.3,1.05,Math.PI/2);windowPanel(14,1.65,4.2,.7,1.05,Math.PI/2);
