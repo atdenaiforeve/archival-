@@ -67,7 +67,7 @@
 <div class="viewer-foot"><span id="jobPage">PAGE 1</span><span>2,000 CATALOGUED ROLES</span></div>
 <div class="table-tools" style="justify-content:flex-end;gap:10px"><button class="btn quiet" type="button" id="jobPrev">PREVIOUS</button><span class="result-count" id="jobPageInfo">PAGE 1</span><button class="btn quiet" type="button" id="jobNext">NEXT</button></div>
 </section>
-<p>29,000 employees transcribed from the 2025 FARB employee roster. 250 continuing employees retain their previously recorded department and job assignments; the remaining 28,750 personnel records have been allocated from the 2025 occupational job catalogue. The catalogue below reproduces the role definitions supplied for 2025. Personnel assignments are loaded from the linked 2025 employee register.</p>
+<p>29,000 employees transcribed from the 2025 FARB employee roster. 250 continuing employees retain their previously recorded department and job assignments; the remaining 28,750 personnel records have been allocated from the 2025 occupational job catalogue. The catalogue below reproduces the role definitions supplied for 2025. Personnel assignments are loaded from the archived 2025 employee register.</p>
 
 
 <script>
@@ -104,7 +104,7 @@
   next.addEventListener("click",()=>{if((page+1)*SIZE<filtered.length){page++;render();}});
   render();
  }
- fetch("https://raw.githubusercontent.com/atdenaiforeve/Farb-employees-/main/2025.txt").then(response=>{if(!response.ok)throw new Error("Personnel roster unavailable");return response.text();}).then(source=>{PEOPLE=source.trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(" | "));setup({data:PEOPLE,search:"recordSearch",count:"resultCount",tbody:"recordRows",prev:"recordPrev",next:"recordNext",pageInfo:"recordPageInfo",pageLabel:"recordPage"});}).catch(error=>{document.getElementById("resultCount").textContent="PERSONNEL ROSTER COULD NOT BE LOADED";});
+ Promise.all(Array.from({length:29},(_,i)=>{const part=String(i+1).padStart(2,"0");return fetch("2025-personnel-"+part+".txt").then(response=>{if(!response.ok)throw new Error("Personnel segment "+part+" unavailable");return response.text();});})).then(parts=>{PEOPLE=parts.join("\n").trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(" | "));setup({data:PEOPLE,search:"recordSearch",count:"resultCount",tbody:"recordRows",prev:"recordPrev",next:"recordNext",pageInfo:"recordPageInfo",pageLabel:"recordPage"});}).catch(error=>{document.getElementById("resultCount").textContent="PERSONNEL ROSTER COULD NOT BE LOADED";});
  setup({data:ROLES,search:"jobSearch",count:"jobResultCount",tbody:"jobRows",prev:"jobPrev",next:"jobNext",pageInfo:"jobPageInfo",pageLabel:"jobPage"});
 })();
 </script>\n<div class="btn-row"><a class="btn quiet" href="index.html">← RETURN TO PERSONNEL DIRECTORY</a></div>
