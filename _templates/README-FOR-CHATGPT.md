@@ -1,154 +1,116 @@
-# ARCHIVAL: how to add folders and files
+# ARCHIVAL: instructions for ChatGPT (data only)
 
-This is the instruction sheet. Paste the whole thing (or the "PROMPT" block at the bottom) into ChatGPT, then tell it what you want, e.g. *"Make 5 folders of written records about containment incidents, 4 files each."*
+**The split of jobs.** Claude built all the visuals, styling, animation, loading speed and code. ChatGPT only supplies **data**: folders, passwords, who made each folder, dates, employee names, and the text of documents.
 
-The `_templates` folder is not published on the website (folders starting with `_` are ignored by GitHub Pages). It is only for you and ChatGPT.
+## The golden rule
+
+ChatGPT edits **only these**:
+
+1. `documents/folders-data.js`: every folder and its settings (the one file with all the labels).
+2. New files it creates inside `documents/files/` (document pages `.html`, employee lists `.txt`).
+3. The audio/visual lists (section D), if asked.
+
+ChatGPT must **never** edit any other file: no `.css`, no other `.js`, no `index.html` pages, no existing records (`2019.html` to `2026.html` and their `.txt`/`.json` data files), nothing in `assets/`, and never anything about ARCHID. If something visual looks wrong, tell Claude; do not fix it yourself.
+
+Other rules:
+- Never write out what "FARB" stands for. Only the letters FARB.
+- Everything is fictional, including passwords. I choose the passwords; use exactly the ones I give you.
+- Codes are unique and count up (`FARB-DOC-010`, `011`, ...). Employee names must be unique within a folder.
+- Plain text/HTML only. No external links or images.
 
 ---
 
-## The three collections
+## A. The data file: `documents/folders-data.js`
 
-| Collection | Page | What gets added | Where the data goes |
-|---|---|---|---|
-| Written records (DOC-001) | `documents/index.html` | **Folders** that each hold **text documents** | `FOLDERS` list in that page + one `.html` per document in `documents/files/` |
-| Audio transmissions (AUD-001) | `audio/index.html` | Audio files | `TRANSMISSIONS` list in that page + the audio file in `audio/files/` |
-| Visual evidence (VIS-001) | `visual/index.html` | Photos or videos | `EVIDENCE` list in that page + the file in `visual/files/` |
+It is the text `window.ARCHIVAL_DATA = { ... };` where `{ ... }` is **valid JSON** (double quotes, commas between items, no trailing commas, no comments). Keep the first and last line exactly as they are.
 
-Each list starts empty (`[]`). Adding entries to the list is all that is needed. The page builds the cards, counts and viewer by itself.
-
----
-
-## A. Written records (folders and text files)
-
-### Step 1. Make one `.html` file per document
-Copy `_templates/written-record.html` to `documents/files/<slug>.html`
-(slug = lowercase, hyphens, no spaces, e.g. `incident-report-0417.html`).
-Replace every `{{PLACEHOLDER}}`:
-
-| Placeholder | Meaning | Example |
-|---|---|---|
-| `{{DOCUMENT_CODE}}` | Unique code, never reused | `FARB-INC-0417` |
-| `{{DOCUMENT_TITLE}}` | Title in capitals | `CONTAINMENT INCIDENT REPORT` |
-| `{{RECORD_SERIES}}` | Series / folder theme | `INCIDENT REPORTS` |
-| `{{YEAR}}` | Year of the record | `2022` |
-| `{{CLASSIFICATION}}` | Marking | `RESTRICTED` |
-| `{{DOCUMENT_TYPE}}` | Kind of document | `REPORT` / `MEMO` / `LOG` / `LETTER` |
-| `{{DATE_LINE}}` | Date text | `14 MARCH 2022` |
-
-Write the text of the document inside `<div class="doc-body">`. Only these tags are allowed: `<p>`, `<h2>`, `<ul><li>`, `<ol><li>`. Add as many as needed. For a blacked-out word use `<span class="redact">hidden words</span>`.
-
-### Step 2. Add the folder to the list
-In `documents/index.html`, find `const FOLDERS = [];` and put folders inside the brackets (comma between folders):
-
-```js
-const FOLDERS = [
-  { code: "FARB-DOC-010",
-    name: "CONTAINMENT INCIDENT REPORTS",
-    created: "2022",
-    series: "INCIDENT REPORTS",
-    summary: "Reports filed after containment events.",
-    password: "4821",
-    createdBy: "Employee Name",
-    employees: [
-      { name: "Full Name", date: "2022-03-14", role: "Optional job title" },
-      { name: "Another Name", date: "2022-04-01" }
-    ],
-    files: [
-      { title: "FARB-INC-0417 // CONTAINMENT INCIDENT REPORT", href: "files/incident-report-0417.html", details: "REPORT · 2022" },
-      { title: "FARB-INC-0418 // FOLLOW-UP REVIEW",            href: "files/incident-review-0418.html", details: "REPORT · 2022" }
-    ] },
-  { code: "FARB-DOC-011", name: "…", created: "…", series: "…", summary: "…", files: [ … ] }
-];
+```
+window.ARCHIVAL_DATA = {
+  "personnel": {
+    "accessCode": "2019",
+    "createdBy": ""
+  },
+  "folders": [
+    {
+      "code": "FARB-DOC-010",
+      "name": "CONTAINMENT INCIDENT REPORTS",
+      "created": "2022",
+      "createdBy": "Employee Name",
+      "series": "INCIDENT REPORTS",
+      "summary": "Reports filed after containment events.",
+      "password": "any text, any length, any symbols",
+      "files": [
+        { "title": "FARB-INC-0417 // CONTAINMENT INCIDENT REPORT", "href": "files/incident-report-0417.html", "details": "REPORT · 2022" }
+      ],
+      "employees": [
+        { "name": "Full Name", "date": "2022-03-14", "role": "Optional job title" }
+      ],
+      "employeesFiles": [ "files/folder-010-employees-01.txt", "files/folder-010-employees-02.txt" ]
+    }
+  ]
+};
 ```
 
-**Employees area (optional).** Add an `employees` list to a folder and an **EMPLOYEES** button appears next to **FILES** once the folder is open. It shows a small scrollable list of names, each with the date that record was made (`MADE 2022-03-14`), and a filter box. `name` and `date` are what get shown; `role` is optional. A folder can have employees, files, or both. Use only names already given to you or ones I ask you to create; never reuse a name/ID from the existing registers for a different person.
+### What each label means
+| Label | Meaning |
+|---|---|
+| `personnel.accessCode` | Password of the existing personnel folder (FARB-PER-001). Any text, any length. |
+| `personnel.createdBy` | Employee who made that folder. `""` shows NOT RECORDED. |
+| `code` | Unique folder code, shown on the folder card. |
+| `name` | Folder name, in capitals. |
+| `created` | Date the folder was made (`"2022"` or `"2022-03-14"`). |
+| `createdBy` | Name of the employee who made the folder (shown as CREATED BY). Optional. |
+| `series`, `summary` | Series label and one line for the card. |
+| `password` | Fake password. Any length, any characters, exact and case-sensitive. **Leave the line out for an unlocked folder.** In JSON write `"` as `\"` and a backslash as `\\`. |
+| `files` | The documents in the folder (pages from section B). `href` must match a real file name exactly. Can be `[]`. |
+| `employees` | A small list typed straight in (a few dozen names at most). Optional. |
+| `employeesFiles` | For big lists: text files in `documents/files/` (section C). Optional. A folder can have `employees`, `employeesFiles`, both or neither. |
 
-**Passwords (fake, for atmosphere only).** Add `password: "…"` to a folder to lock it. Clicking the folder opens a small panel showing the date created, folder name, file count and a password box with a CONFIRM button (Enter also works). A wrong password shows a red **ACCESS DENIED** and stays locked; the right one (after CONFIRM or the Enter key) shows a green **ACCESS GRANTED** and the button turns into **ENTER**. Pressing ENTER opens the folder. A SHOW/HIDE button reveals what was typed. The back arrow (top left) closes the panel if the wrong folder was clicked. Leave `password` out and the folder opens straight away. Passwords can be ANY text of ANY length (up to 1,000 characters): digits, letters, symbols, spaces, accents. The match is exact and case-sensitive (spaces count). In the list, write the password as a normal JavaScript string; if it contains a double quote write it as `\"` and a backslash as `\\`. I choose the passwords myself, so use exactly the ones I give you. They are stored in plain text in the page, so never reuse a real password. Do not reuse the personnel folder's real access code.
+### What the visitor sees
+Click a folder: a small panel shows date created, name, number of files, **created by**, and a password box. Wrong password = red ACCESS DENIED. Right password (Confirm or Enter key) = green ACCESS GRANTED and the button becomes **ENTER**; pressing it opens the folder. A back arrow closes the panel. Inside there are **FILES** and **EMPLOYEES** buttons. The employee area shows each name with `MADE <date>`, a filter box, and 100 names per page.
 
-Folder codes go `FARB-DOC-010`, `011`, `012`… (the existing locked personnel folder is `FARB-PER-001`; leave it alone).
+To **add** folders, add more `{ ... }` objects inside `"folders"` (comma between them). Never delete or edit existing folders unless I say so.
 
 ---
 
-## B. Audio transmissions
+## B. Written documents (the pages inside a folder)
 
-1. Put the file in `audio/files/` (mp3 is safest), e.g. `audio/files/log-001.mp3`.
-2. In `audio/index.html`, find `const TRANSMISSIONS = [];` and add entries:
+For each document copy `_templates/written-record.html` to `documents/files/<slug>.html` (slug: lowercase, hyphens, e.g. `incident-report-0417.html`) and fill every `{{PLACEHOLDER}}`:
+`{{DOCUMENT_CODE}}` (e.g. FARB-INC-0417), `{{DOCUMENT_TITLE}}`, `{{RECORD_SERIES}}`, `{{YEAR}}`, `{{CLASSIFICATION}}`, `{{DOCUMENT_TYPE}}` (REPORT/MEMO/LOG/LETTER), `{{DATE_LINE}}`, then the text.
+Inside `<div class="doc-body">` use only `<p>`, `<h2>`, `<ul><li>`, `<ol><li>`. For a blacked-out word: `<span class="redact">word</span>`. Then list it under that folder's `files` (section A).
 
-```js
-const TRANSMISSIONS = [
-  { id: "AUD-001-001", title: "NIGHT SHIFT VOICE LOG", src: "files/log-001.mp3",
-    length: "03:12", recorded: "2022-03-14", classification: "RESTRICTED",
-    summary: "Short description shown under the player." }
-];
+## C. Big employee lists (even 35,000 unique names in one folder)
+
+Never type thousands of names into `folders-data.js`. Instead:
+1. Make text files of **1,000 lines each** in `documents/files/`, named `folder-010-employees-01.txt`, `-02.txt`, ... (35 files for 35,000 names).
+2. One employee per line, exactly: `Full Name | date made | optional role`, e.g.
+   `Mara Ellison Voss | 2022-03-14 | Records Clerk`
+   The date is `YYYY`, `YYYY-MM` or `YYYY-MM-DD`. No blank names. Never use ` | ` inside a name.
+3. Every name must be **unique** (add a middle name or initial if needed). Do not copy names from the 2019 to 2026 registers unless I say so.
+4. List the files, in order, in that folder's `"employeesFiles"`.
+
+## D. Audio and visual (only if asked)
+
+Put the media file in `audio/files/` or `visual/files/`, then add one entry to the list in that page (`const TRANSMISSIONS = [ ... ];` in `audio/index.html`, or `const EVIDENCE = [ ... ];` in `visual/index.html`). These are the only two places outside `documents/` where ChatGPT may add a line.
+
 ```
-
-IDs count up: `AUD-001-001`, `AUD-001-002`, …
-
-## C. Visual evidence
-
-1. Put the file in `visual/files/` (jpg/png for photos, mp4 for video).
-2. In `visual/index.html`, find `const EVIDENCE = [];` and add entries:
-
-```js
-const EVIDENCE = [
-  { id: "VIS-001-001", title: "ENTRANCE CAMERA STILL", type: "image", src: "files/entrance.jpg",
-    recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." },
-  { id: "VIS-001-002", title: "CORRIDOR FOOTAGE", type: "video", src: "files/corridor.mp4", poster: "files/corridor-thumb.jpg",
-    recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." }
-];
+{ id: "AUD-001-001", title: "TITLE", src: "files/name.mp3", length: "03:12", recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." },
+{ id: "VIS-001-001", title: "TITLE", type: "image", src: "files/name.jpg", recorded: "2022-03-14", classification: "RESTRICTED", summary: "Short description." },
 ```
+(video: `type: "video"`, optional `poster: "files/thumb.jpg"`.)
 
-`poster` is optional for video (a thumbnail image).
+## E. Check the work
 
----
+After a batch, run `python3 _templates/check-data.py` from the repo root (or ask Claude to). It confirms the JSON is valid, codes are unique, every file exists, every employee line is well formed, names are unique and every folder has a password. Fix everything it lists.
 
-## D. Optional: update the home-page counts
-Home page (`index.html`) shows static text on the three folder cards (e.g. `8 files catalogued`, `No records yet`). After adding material, change that text by hand to match. The collection pages update their own counts.
+## F. Home page counts
+The home page cards show fixed text such as `8 files catalogued`. After adding material, ask Claude to update them.
 
----
-
-## Rules (ChatGPT must follow these)
-
-1. **Never write out what FARB stands for.** Only ever use the letters "FARB".
-2. **Do not edit or delete anything that already exists.** Do not touch `documents/2019.html` to `2026.html`, the existing personnel folder (`FARB-PER-001`), employee names, IDs, jobs, clock-in times or access codes.
-3. **Never touch** `assets/js/archid.js` or anything about ARCHID, cookies, pairing or access codes.
-4. Do not change any CSS or JavaScript. Only add list entries and new `.html` files.
-5. Plain HTML only. No frameworks, no external links, no images from other websites.
-6. Codes and IDs must be unique. Check the existing ones before inventing new ones.
-7. Tone: dry, official, government records language. Written records are fiction for this archive.
-8. Keep the folder structure: `documents/files/`, `audio/files/`, `visual/files/`.
-9. After a batch, double-check every `href`/`src` path matches a real file name exactly (lowercase, no spaces).
+## G. Big yearly registers (2027 and later)
+Use 1,000-line segment files (`documents/2027-personnel-01.txt` ...) and ask Claude to build the page; it uses `assets/js/archival-roster.js`. Never put thousands of rows into an `.html` file.
 
 ---
 
-## PROMPT (paste this into ChatGPT, then add your request)
+## PROMPT TO PASTE INTO CHATGPT
 
-> I run a fictional government records website called ARCHIVAL. Use the instruction sheet I pasted. I will tell you how many folders and documents to make. For each document, give me the complete finished `.html` file (copy of `written-record.html` with every placeholder filled in and the body text written out in an official, dry, records-office tone), the file name to save it as in `documents/files/`, and then one ready-to-paste `FOLDERS` list block that references all the files, giving each folder a different `password` (and tell me what each password is). Make every code unique and sequential. Never spell out what FARB stands for. Do not change existing records or any code besides what the sheet says. My request: …
-
----
-
-## E. Big registers (thousands of names): how to keep them fast
-
-The 2024, 2025 and 2026 registers use `assets/js/archival-roster.js`. It draws page 1 straight away, loads the rest in the background, and builds the search index once. To make a new big register (for example 2027) stay fast:
-
-1. Split the names into text files of about **1,000 lines each**, named `documents/2027-personnel-01.txt`, `-02.txt`, … Each line is `ID | Name | Department | Job title`, exactly like the 2025 files.
-2. Copy `documents/2025.html` to `documents/2027.html` and change the year/text. Its last script line is `ARCHIVAL_ROSTER.mount({ segments: [...], expected: N, rolesUrl: "2025-jobs.json" })`: list every segment file in order, set `expected` to the total number of names, and point `rolesUrl` at a new `2027-jobs.json` (a JSON list of `[code, department, title, summary]` rows, like `2025-jobs.json`). Job catalogues live in these `.json` files, never inside the `.html`.
-3. Never put thousands of rows straight into the `.html` file (that is what made the old 2023 page slow). Keep names in the `.txt` segments.
-4. Never reorder or edit lines in existing `.txt` files; only add new files.
-
----
-
-## F. The existing personnel folder (FARB-PER-001): set its password and "created by"
-
-Its settings are two lines at the top of the last big `<script>` in `documents/index.html` (search for `PERSONNEL_ACCESS_CODE`):
-
-```js
-const PERSONNEL_ACCESS_CODE = '2019';   // any text, any length, any characters; exact match, case-sensitive
-const PERSONNEL_CREATED_BY  = '';       // name of the employee who made the folder; '' shows NOT RECORDED
-```
-
-- Change only those two values. Do not touch anything else in that script (it also contains the ARCHID save/restore code, which must stay exactly as it is).
-- Both are fictional. If a value contains `'` or `\`, escape it with a backslash.
-- The folder panel shows the name as **CREATED BY**. Use a real name from the registers only if I tell you which employee; otherwise ask me. Never invent an ID for them.
-- New folders get the same field: `createdBy: "Employee Name"` in their `FOLDERS` entry (optional).
-- After changing the code, check it by opening the folder, typing the code, pressing Enter, then pressing ENTER again.
+> You are the data-entry half of my fictional government records website ARCHIVAL. Claude built all the code and visuals; you only supply data. Follow the instruction sheet exactly: edit only `documents/folders-data.js` and create new files in `documents/files/`. Never touch CSS, other JavaScript, existing records, or ARCHID, and never spell out what FARB stands for. Use exactly the passwords, creator names and dates I give you. Output: (1) the complete new `documents/folders-data.js`, (2) every new file with its file name, (3) a table of folder code, name, password, created by, date created, number of files and employees. My request: ...

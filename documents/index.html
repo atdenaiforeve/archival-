@@ -133,6 +133,7 @@
 <div id="docEmpPanel" hidden>
 <div class="list-tools"><span class="heading">EMPLOYEES</span><label class="search grow" for="docEmpFilter"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Filter employees</span><input id="docEmpFilter" type="search" placeholder="Filter by name" autocomplete="off"></label><span class="heading" id="docEmpCount"></span></div>
 <ul class="emp-list" id="docEmpList"></ul>
+<div class="table-tools" id="docEmpPager" style="justify-content:flex-end;gap:10px"><button class="btn quiet" type="button" id="docEmpPrev">PREVIOUS</button><span class="result-count" id="docEmpPageInfo"></span><button class="btn quiet" type="button" id="docEmpNext">NEXT</button></div>
 <p class="no-match" id="docEmpNone" hidden>No employees match that filter.</p>
 </div>
 </div>
@@ -145,12 +146,11 @@
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
+<script src="folders-data.js"></script>
 <script>
-/* Personnel folder (FARB-PER-001) settings. Fictional values; edit these two lines only.
-   PERSONNEL_ACCESS_CODE: any text, any length, any characters (exact match, case-sensitive).
-   PERSONNEL_CREATED_BY:  name of the employee who made the folder (leave '' to show NOT RECORDED). */
-const PERSONNEL_ACCESS_CODE='2019';
-const PERSONNEL_CREATED_BY='';
+/* Personnel folder (FARB-PER-001) settings come from documents/folders-data.js ("personnel"). Do not edit them here. */
+const PERSONNEL_ACCESS_CODE=String(((window.ARCHIVAL_DATA||{}).personnel||{}).accessCode??'2019');
+const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).createdBy||'');
 (() => {
  const overlay=document.getElementById('folderDialog');
  const open=document.getElementById('openFolder');
@@ -281,14 +281,9 @@ const PERSONNEL_CREATED_BY='';
 <script src="../assets/js/archival-fx.js"></script>
 <script src="../assets/js/archival-ui.js"></script>
 <script>
-/* Filing written records: add a folder to FOLDERS (see _templates/README-FOR-CHATGPT.md).
-   { code:"FARB-DOC-010", name:"FOLDER NAME", created:"2027", series:"MEMORANDA", summary:"one line", password:"1234",  // password optional; leave it out for an unlocked folder
-     createdBy:"Employee Name",  // who made the folder (optional)
-     files:[ { title:"DOCUMENT TITLE", href:"files/document-slug.html", details:"MEMO · 2027" } ],
-     employees:[ { name:"Full Name", date:"2027-03-14", role:"Optional job title" } ] }   // employees optional
-   Leave FOLDERS empty to show nothing. */
+/* Filed folders are defined in documents/folders-data.js. Do not edit them here. */
 (() => {
- const FOLDERS = [];
+ const FOLDERS = (window.ARCHIVAL_DATA && window.ARCHIVAL_DATA.folders) || [];
  if (!FOLDERS.length) return;
  const pad = n => String(n).padStart(3, '0');
  const section = document.getElementById('filedSection');
@@ -309,26 +304,54 @@ const PERSONNEL_CREATED_BY='';
   document.getElementById('docTabEmp').setAttribute('aria-selected', String(emp));
   list.hidden = emp; document.getElementById('docEmpPanel').hidden = !emp;
  }
- function paintEmployees(f, term) {
+ const EMP_SIZE = 100;
+ const mkEmp = (name, date, role) => ({ name, date: date || '', role: role || '', h: [name, role || '', date || ''].join(' ').toLocaleLowerCase() });
+ function empState(f) {
+  if (f._emp) return f._emp;
+  const st = f._emp = { rows: [], page: 0, term: '', loading: false, failed: false };
+  (f.employees || []).forEach(e => st.rows.push(mkEmp(e.name, e.date, e.role)));
+  if (f.employeesFiles && f.employeesFiles.length) {
+   st.loading = true;
+   const jobs = f.employeesFiles.map(u => fetch(u).then(r => { if (!r.ok) throw new Error('Employee file unavailable: ' + u); return r.text(); }));
+   (async () => {
+    try {
+     for (const j of jobs) {
+      const text = await j;
+      for (const line of text.split(/\r?\n/)) { if (!line.trim()) continue; const c = line.split(' | '); st.rows.push(mkEmp(c[0], c[1], c[2])); }
+      if (current === f) paintEmployees(f);
+      await new Promise(r => setTimeout(r, 0));
+     }
+    } catch (err) { console.error(err); st.failed = true; }
+    st.loading = false; if (current === f) paintEmployees(f);
+   })();
+  }
+  return st;
+ }
+ function paintEmployees(f) {
+  const st = empState(f);
+  const all = st.term ? st.rows.filter(r => r.h.includes(st.term)) : st.rows;
+  const pages = Math.max(1, Math.ceil(all.length / EMP_SIZE));
+  st.page = Math.min(st.page, pages - 1);
   const ul = document.getElementById('docEmpList'); ul.textContent = '';
-  const t = (term || '').toLocaleLowerCase(); let n = 0;
-  (f.employees || []).forEach(e => {
-   if (t && !(e.name + ' ' + (e.role || '') + ' ' + (e.date || '')).toLocaleLowerCase().includes(t)) return;
-   n++;
+  all.slice(st.page * EMP_SIZE, st.page * EMP_SIZE + EMP_SIZE).forEach(e => {
    const li = el('li', 'emp-row'); const who = el('div', 'emp-who'); who.append(el('span', 'emp-name', e.name));
    if (e.role) who.append(el('span', 'emp-role', e.role));
    li.append(who, el('span', 'emp-date', e.date ? 'MADE ' + e.date : ''));
    ul.appendChild(li);
   });
-  document.getElementById('docEmpCount').textContent = n + ' LISTED';
-  document.getElementById('docEmpNone').hidden = n > 0;
+  document.getElementById('docEmpCount').textContent = all.length.toLocaleString() + ' LISTED' + (st.loading ? ' · LOADING…' : '') + (st.failed ? ' · INCOMPLETE' : '');
+  document.getElementById('docEmpNone').hidden = all.length > 0 || st.loading;
+  document.getElementById('docEmpPageInfo').textContent = 'PAGE ' + (st.page + 1).toLocaleString() + ' OF ' + pages.toLocaleString();
+  document.getElementById('docEmpPrev').disabled = st.page === 0;
+  document.getElementById('docEmpNext').disabled = st.page >= pages - 1;
+  document.getElementById('docEmpPager').hidden = pages < 2;
  }
  function showFiles(f) {
   locked.hidden = true; unlocked.hidden = false;
-  const hasEmp = !!(f.employees && f.employees.length);
+  const hasEmp = !!((f.employees && f.employees.length) || (f.employeesFiles && f.employeesFiles.length));
   document.getElementById('docTabs').hidden = !hasEmp;
   document.getElementById('docEmpFilter').value = '';
-  if (hasEmp) paintEmployees(f, '');
+  if (hasEmp) { const st = empState(f); st.page = 0; st.term = ''; paintEmployees(f); }
   tab('files');
   document.getElementById('docStamp').textContent = 'ACCESS GRANTED'; document.getElementById('docStamp').classList.add('granted');
   list.textContent = '';
@@ -377,7 +400,10 @@ const PERSONNEL_CREATED_BY='';
  document.getElementById('docConfirm').addEventListener('click', confirm);
  document.getElementById('docTabFiles').addEventListener('click', () => tab('files'));
  document.getElementById('docTabEmp').addEventListener('click', () => { tab('emp'); document.getElementById('docEmpFilter').focus(); });
- document.getElementById('docEmpFilter').addEventListener('input', e => { if (current) paintEmployees(current, e.target.value.trim()); });
+ let empTimer = 0;
+ document.getElementById('docEmpFilter').addEventListener('input', e => { clearTimeout(empTimer); const v = e.target.value; empTimer = setTimeout(() => { if (current) { const st = empState(current); st.term = v.trim().toLocaleLowerCase(); st.page = 0; paintEmployees(current); } }, 120); });
+ document.getElementById('docEmpPrev').addEventListener('click', () => { if (current) { const st = empState(current); if (st.page > 0) { st.page--; paintEmployees(current); } } });
+ document.getElementById('docEmpNext').addEventListener('click', () => { if (current) { const st = empState(current); st.page++; paintEmployees(current); } });
  pw.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); confirm(); } });
  document.getElementById('docDialogBack').addEventListener('click', close);
  section.hidden = false;
