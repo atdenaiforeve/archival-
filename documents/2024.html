@@ -104,7 +104,7 @@
   next.addEventListener("click",()=>{if((page+1)*SIZE<filtered.length){page++;render();}});
   render();
  }
- fetch("2024-personnel.txt").then(response=>{if(!response.ok)throw new Error("Personnel roster unavailable");return response.text();}).then(source=>{PEOPLE=source.trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(" | "));setup({data:PEOPLE,search:"recordSearch",count:"resultCount",tbody:"recordRows",prev:"recordPrev",next:"recordNext",pageInfo:"recordPageInfo",pageLabel:"recordPage"});}).catch(error=>{document.getElementById("resultCount").textContent="PERSONNEL ROSTER COULD NOT BE LOADED";});
+ Promise.all(Array.from({length:12},(_,i)=>fetch("2024-personnel-"+String(i+1).padStart(2,"0")+".txt").then(response=>{if(!response.ok)throw new Error("Personnel roster part unavailable");return response.text();}))).then(parts=>{const source=parts.join("\n");PEOPLE=source.trim().split(/\r?\n/).filter(Boolean).map(line=>line.split(" | "));setup({data:PEOPLE,search:"recordSearch",count:"resultCount",tbody:"recordRows",prev:"recordPrev",next:"recordNext",pageInfo:"recordPageInfo",pageLabel:"recordPage"});}).catch(error=>{document.getElementById("resultCount").textContent="PERSONNEL ROSTER COULD NOT BE LOADED";});
  setup({data:ROLES,search:"jobSearch",count:"jobResultCount",tbody:"jobRows",prev:"jobPrev",next:"jobNext",pageInfo:"jobPageInfo",pageLabel:"jobPage"});
 })();
 </script>\n<div class="btn-row"><a class="btn quiet" href="index.html">← RETURN TO PERSONNEL DIRECTORY</a></div>
