@@ -125,6 +125,6 @@ Home page (`index.html`) shows static text on the three folder cards (e.g. `8 fi
 The 2024, 2025 and 2026 registers use `assets/js/archival-roster.js`. It draws page 1 straight away, loads the rest in the background, and builds the search index once. To make a new big register (for example 2027) stay fast:
 
 1. Split the names into text files of about **1,000 lines each**, named `documents/2027-personnel-01.txt`, `-02.txt`, … Each line is `ID | Name | Department | Job title`, exactly like the 2025 files.
-2. Copy `documents/2025.html` to `documents/2027.html` and change the year/text. In its last `<script>` block, change the `ARCHIVAL_ROSTER.mount({ segments: [...], expected: N, roles: ROLES })` line: list every segment file in order and set `expected` to the total number of names.
-3. Never put thousands of rows straight into the `.html` file (2023 does this and is the slowest page). Keep names in the `.txt` segments.
+2. Copy `documents/2025.html` to `documents/2027.html` and change the year/text. Its last script line is `ARCHIVAL_ROSTER.mount({ segments: [...], expected: N, rolesUrl: "2025-jobs.json" })`: list every segment file in order, set `expected` to the total number of names, and point `rolesUrl` at a new `2027-jobs.json` (a JSON list of `[code, department, title, summary]` rows, like `2025-jobs.json`). Job catalogues live in these `.json` files, never inside the `.html`.
+3. Never put thousands of rows straight into the `.html` file (that is what made the old 2023 page slow). Keep names in the `.txt` segments.
 4. Never reorder or edit lines in existing `.txt` files; only add new files.

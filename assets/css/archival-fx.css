@@ -403,8 +403,7 @@ img, svg, video, canvas { max-width: 100%; }
   .js-fx .folders .folder:nth-child(n+4) { animation-delay: .7s; }
 
   /* Seal draws in, then keeps a slow, quiet glow. */
-  .hero .seal { animation: seal-in 1s cubic-bezier(.2, .7, .2, 1) .15s both, seal-glow 6s ease-in-out 1.2s infinite; }
-  @keyframes seal-glow { 0%, 100% { filter: drop-shadow(0 0 0 transparent); } 50% { filter: drop-shadow(0 0 14px #6fd4c855); } }
+  .hero .seal { animation: seal-in 1s cubic-bezier(.2, .7, .2, 1) .15s both; }
 
   /* A faint scan band travels down the page, like a document feeder. */
   .scanband { display: block; position: fixed; left: 0; right: 0; top: 0; height: 120px; z-index: 1; pointer-events: none;
@@ -446,3 +445,8 @@ img, svg, video, canvas { max-width: 100%; }
 .doc-granted { margin: 0 0 12px; color: #5fe08a; font-weight: 700; letter-spacing: .14em; font-size: 13px; }
 #docDialog .dialog-head { justify-content: flex-start; }
 #docDialog .dialog-head .dialog-label { flex: 1; }
+
+/* ---- Performance ---- */
+.scanband { will-change: transform; }
+.record-table tbody tr { contain: layout style; }
+.scroll-window { contain: content; }

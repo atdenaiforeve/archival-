@@ -132,12 +132,27 @@
     jobs: { search: "jobSearch", count: "jobResultCount", tbody: "jobRows", prev: "jobPrev", next: "jobNext", pageInfo: "jobPageInfo", pageLabel: "jobPage" }
   };
 
-  /* opts: { segments:[urls] | stream:url, expected:number, roles:[[...]] } */
+  /* Remembers the roster data files in this browser so repeat visits are instant.
+     The service worker (sw.js) only ever handles .txt/.json files in /documents/ and refreshes them in the background. */
+  function registerCache() {
+    try {
+      if (!("serviceWorker" in navigator)) return;
+      const me = document.querySelector('script[src$="archival-roster.js"]');
+      const base = me && me.src ? me.src : location.href;
+      navigator.serviceWorker.register(new URL("../../sw.js", base).href).catch(() => {});
+    } catch (e) { /* caching is optional */ }
+  }
+
+  /* opts: { segments:[urls] | stream:url, expected:number, rolesUrl:"x-jobs.json" (or roles:[[...]]) } */
   function mount(opts) {
-    if (opts.roles) {
+    if (opts.roles || opts.rolesUrl) {
       const jobs = table(IDS.jobs);
-      jobs.add(opts.roles);
+      if (opts.roles) jobs.add(opts.roles);
+      else fetch(opts.rolesUrl).then(r => { if (!r.ok) throw new Error("Job catalogue unavailable"); return r.json(); })
+        .then(list => jobs.add(list))
+        .catch(err => { console.error(err); jobs.note("JOB CATALOGUE COULD NOT BE LOADED"); });
     }
+    registerCache();
     const view = table(IDS.people);
     view.note("LOADING…");
     const job = opts.segments ? loadSegments(opts.segments, view, opts.expected) : loadStream(opts.stream, view, opts.expected);
