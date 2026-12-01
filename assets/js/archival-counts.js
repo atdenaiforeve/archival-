@@ -16,9 +16,7 @@
     const el = document.getElementById(id);
     if (!el) return;
     if (!n) { el.textContent = "No records yet"; return; }
-    el.textContent = "";
-    const s = document.createElement("strong"); s.textContent = n.toLocaleString();
-    el.append(s, document.createTextNode(n === 1 ? " file catalogued" : " files catalogued"));
+    el.textContent = "Records catalogued";
   };
   fill("countDocs", counts.docs); fill("countAudio", counts.audio); fill("countVisual", counts.visual);
   window.ARCHIVAL_COUNTS = counts;

@@ -62,9 +62,9 @@ if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');set
 <nav class="nav" aria-label="Archive collections">
 <p class="nav-label">Collections</p>
 <a href="./" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Central archive</span><span></span></a>
-<a href="documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span class="code">DOC-001</span></a>
-<a href="audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span class="code">AUD-001</span></a>
-<a href="visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span class="code">VIS-001</span></a>
+<a href="documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span></span></a>
+<a href="audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span></span></a>
+<a href="visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span></span></a>
 </nav>
 <div class="rail-foot">
 <div class="chip" data-archid-chip><span class="dot"></span><span><span data-archid-label>Connecting</span><small>ARCHID device identity</small></span></div>
@@ -78,7 +78,7 @@ if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');set
 <div class="hero">
 <img class="seal" src="assets/img/seal.svg" alt="" width="176" height="176">
 <div class="hero-copy">
-<div class="record-no">FARB records division / index 001</div>
+<div class="record-no">FARB records division / Central index</div>
 <h1>Central Archive</h1>
 <p class="lede">A central index of recovered records, internal documentation and unresolved material. Select a directory to review the records currently catalogued within it.</p>
 </div>
@@ -92,17 +92,17 @@ if((q||!sessionStorage.getItem('archival-boot'))){d.classList.add('booting');set
 
 <div class="folders">
 <a class="folder" href="documents/">
-<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg><span class="f-code">DOC-001</span></span>
+<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
 <span><span class="f-name">Written Records</span><span class="f-desc" style="display:block">Reports, memos, files</span></span>
-<span class="f-meta"><span id="countDocs"><strong>8</strong> files catalogued</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
+<span class="f-meta"><span id="countDocs">Records catalogued</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>
 <a class="folder" href="audio/">
-<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-audio"/></svg><span class="f-code">AUD-001</span></span>
+<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-audio"/></svg></span>
 <span><span class="f-name">Audio Transmissions</span><span class="f-desc" style="display:block">Voice logs, signals, recordings</span></span>
 <span class="f-meta"><span id="countAudio">No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>
 <a class="folder" href="visual/">
-<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-image"/></svg><span class="f-code">VIS-001</span></span>
+<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-image"/></svg></span>
 <span><span class="f-name">Visual Evidence</span><span class="f-desc" style="display:block">Video, photographs, footage</span></span>
 <span class="f-meta"><span id="countVisual">No records yet</span><svg class="icon go" aria-hidden="true"><use href="#i-go"/></svg></span>
 </a>

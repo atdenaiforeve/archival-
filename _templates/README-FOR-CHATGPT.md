@@ -58,7 +58,7 @@ window.ARCHIVAL_DATA = {
 |---|---|
 | `personnel.accessCode` | Password of the existing personnel folder (FARB-PER-001). Any text, any length. |
 | `personnel.createdBy` | Employee who made that folder. `""` shows NOT RECORDED. |
-| `code` | Unique folder code, shown on the folder card. |
+| `code` | Unique folder code. Kept in the data (it keys saved unlocks) but no longer shown on the site. |
 | `name` | Folder name, in capitals. |
 | `created` | Date the folder was made (`"2022"` or `"2022-03-14"`). |
 | `createdBy` | Name of the employee who made the folder (shown as CREATED BY). Optional. |
@@ -110,7 +110,7 @@ Put the media file in `audio/files/` or `visual/files/`, then add an entry to th
 After a batch, run `python3 _templates/check-data.py` from the repo root (or ask Claude to). It confirms the JSON is valid, codes are unique, every file exists, every employee line is well formed, names are unique and every folder has a password. Fix everything it lists.
 
 ## F. Counts are automatic
-The home page cards and the collection pages work out their "N files catalogued" counts from `folders-data.js` (the 8 original records plus every file in every folder; audio and visual entries). Nobody edits counts by hand.
+The home page cards and the collection pages work out their catalogued state from `folders-data.js` (the 8 original records plus every file in every folder; audio and visual entries). Item counters are no longer displayed. Nobody edits anything by hand.
 
 ## G. Big yearly registers (2027 and later)
 Use 1,000-line segment files (`documents/2027-personnel-01.txt` ...) and ask Claude to build the page; it uses `assets/js/archival-roster.js`. Never put thousands of rows into an `.html` file.

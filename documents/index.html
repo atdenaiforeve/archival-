@@ -31,9 +31,9 @@
 <nav class="nav" aria-label="Archive collections">
 <p class="nav-label">Collections</p>
 <a href="../"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Central archive</span><span></span></a>
-<a href="../documents/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span class="code">DOC-001</span></a>
-<a href="../audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span class="code">AUD-001</span></a>
-<a href="../visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span class="code">VIS-001</span></a>
+<a href="../documents/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span></span></a>
+<a href="../audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span></span></a>
+<a href="../visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span></span></a>
 </nav>
 <div class="rail-foot">
 <div class="chip" data-archid-chip><span class="dot"></span><span><span data-archid-label>Connecting</span><small>ARCHID device identity</small></span></div>
@@ -44,27 +44,26 @@
 <main class="main" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Central archive</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Written records</span></nav>
 
-<div class="record-no">Records division / DOC-001</div>
+<div class="record-no">Records division / Written records</div>
 <h1>Written Records</h1>
 <p class="lede">Official reports, personnel registers, internal memoranda and administrative records catalogued by ARCHIVAL.</p>
 <dl class="control">
-<div><dt>Collection status</dt><dd class="ok" id="docStatus">8 FILES CATALOGUED</dd></div>
-<div><dt>Directory</dt><dd>DOC-001</dd></div>
-<div><dt>Catalogued items</dt><dd id="docItems">008</dd></div>
+<div><dt>Collection status</dt><dd class="ok" id="docStatus">RECORDS CATALOGUED</dd></div>
+<div><dt>Directory</dt><dd>Written records</dd></div>
 <div><dt>Folder access</dt><dd class="alert">Restricted</dd></div>
 </dl>
 <section aria-labelledby="records-title">
-<div class="section-head"><h2 id="records-title">Written records directory</h2><span class="note" id="docItemsNote">CATALOGUED ITEMS // 008</span></div>
+<div class="section-head"><h2 id="records-title">Written records directory</h2></div>
 <div class="folders">
 <button class="folder" type="button" id="openFolder" aria-haspopup="dialog" aria-controls="folderDialog">
-<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg><span class="f-code">FARB-PER-001</span></span>
+<span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
 <span><span class="f-name">FARB // PERSONNEL RECORDS</span><span class="folder-card-detail" style="display:block">DIGITAL DIRECTORY · CREATED 2019<br>CONTENTS: EMPLOYEE ATTENDANCE REGISTER</span></span>
 <span class="f-meta"><span class="folder-lock">▣ PASSWORD REQUIRED</span></span>
 </button>
 </div>
 </section>
 <section aria-labelledby="filed-title" id="filedSection" hidden>
-<div class="section-head"><h2 id="filed-title">Filed folders</h2><span class="note" id="filedCount">FOLDERS // 000</span></div>
+<div class="section-head"><h2 id="filed-title">Filed folders</h2></div>
 <div class="folders" id="docFolders"></div>
 </section>
 <div style="height:22px"></div>
@@ -82,7 +81,7 @@
 
 <div class="overlay" id="folderDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
 <div class="dialog">
-<div class="dialog-head"><span class="dialog-label" id="dialogTitle">DIRECTORY ACCESS // FARB-PER-001</span><button class="close" id="closeDialog" type="button" aria-label="Close">×</button></div>
+<div class="dialog-head"><span class="dialog-label" id="dialogTitle">DIRECTORY ACCESS // PERSONNEL RECORDS</span><button class="close" id="closeDialog" type="button" aria-label="Close">×</button></div>
 <div class="dialog-body">
 <div class="stamp block">TOP SECRET // RESTRICTED ACCESS</div>
 <div class="meta-grid">
@@ -98,16 +97,16 @@
 <p class="feedback" id="feedback" aria-live="polite"></p>
 </div>
 <div class="unlocked" id="unlockedPanel">
-<div class="list-tools"><span class="heading">DIRECTORY CONTENTS</span><label class="search grow" for="fileFilter"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Filter files</span><input id="fileFilter" type="search" placeholder="Filter by year or title" autocomplete="off"></label><span class="heading" id="fileCount">8 FILES INDEXED</span></div>
+<div class="list-tools"><span class="heading">DIRECTORY CONTENTS</span><label class="search grow" for="fileFilter"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Filter files</span><input id="fileFilter" type="search" placeholder="Filter by year or title" autocomplete="off"></label></div>
 <ul class="file-list" id="fileList">
-<li><a class="file-row" href="2019.html" aria-label="Open the 2019 employee attendance register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2019-001 // EMPLOYEE ATTENDANCE REGISTER</div><div class="file-details">CREATED: 2019 · PERSONNEL RECORD · 50 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2020.html" aria-label="Open the 2020 personnel directory list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2020-002 // PERSONNEL DIRECTORY</div><div class="file-details">CREATED: 2020 · PERSONNEL RECORD · 100 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2021.html" aria-label="Open the 2021 personnel register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2021-003 // DEPARTMENT ASSIGNMENTS</div><div class="file-details">CREATED: 2021 · PERSONNEL RECORD · 250 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2022.html" aria-label="Open the 2022 personnel register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2022-004 // ACCESS AND CLEARANCE LOG</div><div class="file-details">CREATED: 2022 · PERSONNEL RECORD · 500 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2023.html" aria-label="Open the 2023 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2023-005 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2023 · PERSONNEL RECORD · 4,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2024.html" aria-label="Open the 2024 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2024-006 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2024 · PERSONNEL RECORD · 12,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2025.html" aria-label="Open the 2025 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2025-007 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2025 · PERSONNEL RECORD · 29,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
-<li><a class="file-row" href="2026.html" aria-label="Open the 2026 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2026-008 // PERSONNEL ESTABLISHMENT REGISTER</div><div class="file-details">CREATED: 2026 · PERSONNEL RECORD · 35,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2019.html" aria-label="Open the 2019 employee attendance register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2019 // EMPLOYEE ATTENDANCE REGISTER</div><div class="file-details">CREATED: 2019 · PERSONNEL RECORD · 50 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2020.html" aria-label="Open the 2020 personnel directory list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2020 // PERSONNEL DIRECTORY</div><div class="file-details">CREATED: 2020 · PERSONNEL RECORD · 100 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2021.html" aria-label="Open the 2021 personnel register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2021 // DEPARTMENT ASSIGNMENTS</div><div class="file-details">CREATED: 2021 · PERSONNEL RECORD · 250 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2022.html" aria-label="Open the 2022 personnel register list"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2022 // ACCESS AND CLEARANCE LOG</div><div class="file-details">CREATED: 2022 · PERSONNEL RECORD · 500 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2023.html" aria-label="Open the 2023 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2023 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2023 · PERSONNEL RECORD · 4,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2024.html" aria-label="Open the 2024 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2024 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2024 · PERSONNEL RECORD · 12,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2025.html" aria-label="Open the 2025 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2025 // PERSONNEL EXPANSION REGISTER</div><div class="file-details">CREATED: 2025 · PERSONNEL RECORD · 29,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
+<li><a class="file-row" href="2026.html" aria-label="Open the 2026 personnel register"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><div><div class="file-title">FARB-2026 // PERSONNEL ESTABLISHMENT REGISTER</div><div class="file-details">CREATED: 2026 · PERSONNEL RECORD · 35,000 EMPLOYEES</div></div><span class="file-status">OPEN ↗</span></a></li>
 </ul>
 <p class="no-match" id="noMatch" hidden>No files match that filter.</p>
 </div>
@@ -142,13 +141,12 @@
 </div>
 
 </main>
-<footer class="foot"><span>ARCHIVAL // RECORDS DIVISION</span><span>DOCUMENT COLLECTION // DOC-001</span></footer>
+<footer class="foot"><span>ARCHIVAL // RECORDS DIVISION</span><span>DOCUMENT COLLECTION</span></footer>
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
 <script src="folders-data.js"></script>
 <script src="../assets/js/archival-counts.js"></script>
-<script>(()=>{const n=window.ARCHIVAL_COUNTS.docs,p=String(n).padStart(3,"0");document.getElementById("docStatus").textContent=n.toLocaleString()+(n===1?" FILE":" FILES")+" CATALOGUED";document.getElementById("docItems").textContent=p;document.getElementById("docItemsNote").textContent="CATALOGUED ITEMS // "+p;})();</script>
 <script>
 /* Personnel folder (FARB-PER-001) settings come from documents/folders-data.js ("personnel"). Do not edit them here. */
 const PERSONNEL_ACCESS_CODE=String(((window.ARCHIVAL_DATA||{}).personnel||{}).accessCode??'2019');
@@ -268,14 +266,12 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
 (() => {
  const input=document.getElementById('fileFilter');
  const items=Array.from(document.querySelectorAll('#fileList li'));
- const count=document.getElementById('fileCount');
  const none=document.getElementById('noMatch');
  if(!input)return;
  input.addEventListener('input',()=>{
   const term=input.value.trim().toLocaleLowerCase();
   let shown=0;
   items.forEach(li=>{const hit=li.textContent.toLocaleLowerCase().includes(term);li.hidden=!hit;if(hit)shown++;});
-  count.textContent=term?shown+' OF '+items.length+' FILES':items.length+' FILES INDEXED';
   none.hidden=shown>0;
  });
 })();
@@ -287,7 +283,6 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
 (() => {
  const FOLDERS = (window.ARCHIVAL_DATA && window.ARCHIVAL_DATA.folders) || [];
  if (!FOLDERS.length) return;
- const pad = n => String(n).padStart(3, '0');
  const section = document.getElementById('filedSection');
  const grid = document.getElementById('docFolders');
  const box = document.getElementById('docDialog');
@@ -394,9 +389,9 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  }
  function openFolder(f, trigger) {
   opener = trigger; current = f;
-  document.getElementById('docDialogTitle').textContent = 'FOLDER // ' + f.code;
+  document.getElementById('docDialogTitle').textContent = 'FOLDER // ' + f.name;
   meta.textContent = '';
-  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['FILES', String((f.files || []).length)], ['CREATED BY', f.createdBy || 'NOT RECORDED'], ['ACCESS STATUS', f.password && !f.unlockedNow ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
+  [['DATE CREATED', f.created || ''], ['FOLDER NAME', f.name], ['CREATED BY', f.createdBy || 'NOT RECORDED'], ['ACCESS STATUS', f.password && !f.unlockedNow ? 'LOCKED' : 'OPEN']].forEach(([k, v]) => {
    const c = el('div', 'meta-cell'); c.append(el('span', '', k), el('strong', k === 'ACCESS STATUS' ? 'status' : '', v)); if (k === 'ACCESS STATUS') c.lastChild.id = 'docStatusCell'; meta.appendChild(c);
   });
   fb.textContent = ''; fb.className = 'feedback'; pw.value = ''; pw.readOnly = false; pw.type = 'password'; showBtn.textContent = 'SHOW'; confirmBtn.textContent = 'CONFIRM'; passed = false;
@@ -465,10 +460,10 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
   const top = el('span', 'f-top');
   const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); icon.setAttribute('class', 'icon f-icon'); icon.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS('http://www.w3.org/2000/svg', 'use'); use.setAttribute('href', '#i-doc'); icon.appendChild(use);
-  top.append(icon, el('span', 'f-code', f.code));
+  top.append(icon);
   const mid = el('span'); mid.append(el('span', 'f-name', f.name));
   const det = el('span', 'folder-card-detail', (f.created ? 'CREATED ' + f.created + ' \u00b7 ' : '') + (f.summary || '')); det.style.display = 'block'; mid.appendChild(det);
-  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); } else { const n = el('span'); n.append(el('strong', '', String((f.files || []).length)), document.createTextNode(' files catalogued')); foot.appendChild(n); }
+  const foot = el('span', 'f-meta'); if (f.password) { const l = el('span', 'folder-lock', f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'); f.lockEl = l; foot.appendChild(l); }
   b.append(top, mid, foot);
   b.addEventListener('click', async () => { await progressReady; openFolder(f, b); });
   grid.appendChild(b);
@@ -476,7 +471,6 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  progressReady.then(() => {
   FOLDERS.forEach(f => { if (f.lockEl) f.lockEl.textContent = f.unlockedNow ? '\u25a3 ACCESS GRANTED' : '\u25a3 PASSWORD REQUIRED'; });
  });
- document.getElementById('filedCount').textContent = 'FOLDERS // ' + pad(FOLDERS.length);
  document.getElementById('docDialogClose').addEventListener('click', close);
  box.addEventListener('click', e => { if (e.target === box) close(); });
  document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('open')) close(); });

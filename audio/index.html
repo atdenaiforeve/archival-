@@ -31,9 +31,9 @@
 <nav class="nav" aria-label="Archive collections">
 <p class="nav-label">Collections</p>
 <a href="../"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Central archive</span><span></span></a>
-<a href="../documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span class="code">DOC-001</span></a>
-<a href="../audio/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span class="code">AUD-001</span></a>
-<a href="../visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span class="code">VIS-001</span></a>
+<a href="../documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span></span></a>
+<a href="../audio/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span></span></a>
+<a href="../visual/"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span></span></a>
 </nav>
 <div class="rail-foot">
 <div class="chip" data-archid-chip><span class="dot"></span><span><span data-archid-label>Connecting</span><small>ARCHID device identity</small></span></div>
@@ -44,17 +44,16 @@
 <main class="main" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Central archive</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Audio transmissions</span></nav>
 
-<div class="record-no">FARB records division / AUD-001</div>
+<div class="record-no">FARB records division / Audio transmissions</div>
 <h1>Audio Transmissions</h1>
 <p class="lede">Voice logs, intercepted signals and recovered recordings assigned to the FARB records division.</p>
 <dl class="control">
 <div><dt>Collection status</dt><dd id="audioStatus">NO RECORDS YET</dd></div>
-<div><dt>Directory</dt><dd>AUD-001</dd></div>
-<div><dt>Catalogued items</dt><dd id="audioCountCell">000</dd></div>
+<div><dt>Directory</dt><dd>Audio transmissions</dd></div>
 <div><dt>Material</dt><dd>Voice logs, signals, recordings</dd></div>
 </dl>
 <section aria-labelledby="records-title">
-<div class="section-head"><h2 id="records-title">Transmission directory</h2><span class="note" id="audioCount">CATALOGUED ITEMS // 000</span></div>
+<div class="section-head"><h2 id="records-title">Transmission directory</h2></div>
 <div class="deck">
 <div class="deck-head"><span>Transmission log</span><span>Playback</span></div>
 <div class="deck-body">
@@ -77,7 +76,7 @@
 <div class="btn-row"><a class="btn quiet" href="../" aria-label="Exit this collection and return to the central archive">← EXIT TO CENTRAL ARCHIVE</a></div>
 
 </main>
-<footer class="foot"><span>ARCHIVAL // FARB RECORDS DIVISION</span><span>AUDIO COLLECTION // AUD-001</span></footer>
+<footer class="foot"><span>ARCHIVAL // FARB RECORDS DIVISION</span><span>AUDIO COLLECTION</span></footer>
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
@@ -92,7 +91,6 @@
  const title = document.getElementById('playerTitle');
  const sub = document.getElementById('playerSub');
  const state = document.getElementById('playerState');
- const pad = n => String(n).padStart(3, '0');
  function select(item, btn) {
   rows.querySelectorAll('[aria-selected="true"]').forEach(el => el.setAttribute('aria-selected', 'false'));
   btn.setAttribute('aria-selected', 'true');
@@ -111,9 +109,7 @@
    b.addEventListener('click', () => select(item, b));
    rows.appendChild(b);
   });
-  document.getElementById('audioCount').textContent = 'CATALOGUED ITEMS // ' + pad(TRANSMISSIONS.length);
-  document.getElementById('audioCountCell').textContent = pad(TRANSMISSIONS.length);
-  document.getElementById('audioStatus').textContent = TRANSMISSIONS.length + ' CATALOGUED';
+  document.getElementById('audioStatus').textContent = 'RECORDS CATALOGUED';
   audio.addEventListener('play', () => state.textContent = 'Playing');
   audio.addEventListener('pause', () => state.textContent = 'Paused');
   audio.addEventListener('ended', () => state.textContent = 'Ended');

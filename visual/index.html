@@ -31,9 +31,9 @@
 <nav class="nav" aria-label="Archive collections">
 <p class="nav-label">Collections</p>
 <a href="../"><svg class="icon" aria-hidden="true"><use href="#i-archive"/></svg><span>Central archive</span><span></span></a>
-<a href="../documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span class="code">DOC-001</span></a>
-<a href="../audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span class="code">AUD-001</span></a>
-<a href="../visual/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span class="code">VIS-001</span></a>
+<a href="../documents/"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg><span>Written records</span><span></span></a>
+<a href="../audio/"><svg class="icon" aria-hidden="true"><use href="#i-audio"/></svg><span>Audio transmissions</span><span></span></a>
+<a href="../visual/" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Visual evidence</span><span></span></a>
 </nav>
 <div class="rail-foot">
 <div class="chip" data-archid-chip><span class="dot"></span><span><span data-archid-label>Connecting</span><small>ARCHID device identity</small></span></div>
@@ -44,17 +44,16 @@
 <main class="main" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Central archive</a> <span class="sep" aria-hidden="true">/</span> <span aria-current="page">Visual evidence</span></nav>
 
-<div class="record-no">FARB records division / VIS-001</div>
+<div class="record-no">FARB records division / Visual evidence</div>
 <h1>Visual Evidence</h1>
 <p class="lede">Photographs, video footage and other visual material recovered or submitted to the FARB records division.</p>
 <dl class="control">
 <div><dt>Collection status</dt><dd id="visStatus">NO RECORDS YET</dd></div>
-<div><dt>Directory</dt><dd>VIS-001</dd></div>
-<div><dt>Catalogued items</dt><dd id="visCountCell">000</dd></div>
+<div><dt>Directory</dt><dd>Visual evidence</dd></div>
 <div><dt>Material</dt><dd>Video, photographs, footage</dd></div>
 </dl>
 <section aria-labelledby="records-title">
-<div class="section-head"><h2 id="records-title">Visual evidence directory</h2><span class="note" id="visCount">CATALOGUED ITEMS // 000</span></div>
+<div class="section-head"><h2 id="records-title">Visual evidence directory</h2></div>
 <div class="evidence-grid" id="evGrid"></div>
 <div class="viewer-empty" id="evEmpty"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><strong>NO RECORDS CATALOGUED</strong><p>This collection has been established. No visual evidence files have been added to the directory yet. New records will appear here when they are filed.</p></div>
 </section>
@@ -71,7 +70,7 @@
 </div>
 
 </main>
-<footer class="foot"><span>ARCHIVAL // FARB RECORDS DIVISION</span><span>VISUAL COLLECTION // VIS-001</span></footer>
+<footer class="foot"><span>ARCHIVAL // FARB RECORDS DIVISION</span><span>VISUAL COLLECTION</span></footer>
 </div>
 </div>
 <script src="../assets/js/archid.js"></script>
@@ -84,7 +83,6 @@
  const empty = document.getElementById('evEmpty');
  const box = document.getElementById('lightbox');
  const media = document.getElementById('lbMedia');
- const pad = n => String(n).padStart(3, '0');
  let opener = null;
  function close() { box.classList.remove('open'); media.textContent = ''; if (opener) opener.focus(); }
  function open(item, trigger) {
@@ -119,9 +117,7 @@
    b.addEventListener('click', () => open(item, b));
    grid.appendChild(b);
   });
-  document.getElementById('visCount').textContent = 'CATALOGUED ITEMS // ' + pad(EVIDENCE.length);
-  document.getElementById('visCountCell').textContent = pad(EVIDENCE.length);
-  document.getElementById('visStatus').textContent = EVIDENCE.length + ' CATALOGUED';
+  document.getElementById('visStatus').textContent = 'RECORDS CATALOGUED';
  }
 })();
 </script>
