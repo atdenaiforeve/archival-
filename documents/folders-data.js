@@ -12,8 +12,16 @@ window.ARCHIVAL_DATA = {
       "summary": "Original requests and proposals concerning the development of the central facility.",
       "password": "2806",
       "files": [
-        { "title": "FARB-001 // REQUEST FOR CENTRAL FACILITY DEVELOPMENT", "href": "files/farb-001-central-facility-development-request.html", "details": "REQUEST · 2015" },
-        { "title": "FARB-002 // CENTRAL FACILITY — DEVELOPMENT COMMENCEMENT", "href": "files/central-facility-development-commencement.html", "details": "PROGRESS REPORT · 2015" }
+        {
+          "title": "FARB-001 // REQUEST FOR CENTRAL FACILITY DEVELOPMENT",
+          "href": "files/farb-001-central-facility-development-request.html",
+          "details": "REQUEST · 2015"
+        },
+        {
+          "title": "FARB-002 // CENTRAL FACILITY — DEVELOPMENT COMMENCEMENT",
+          "href": "files/central-facility-development-commencement.html",
+          "details": "PROGRESS REPORT · 2015"
+        }
       ],
       "employees": [],
       "employeesFiles": []
@@ -35,8 +43,7 @@ window.ARCHIVAL_DATA = {
       ],
       "employees": [],
       "employeesFiles": []
-    }
-  ,
+    },
     {
       "code": "FARB-DOC-012",
       "name": "UNEXPECTED PERSONNEL ACCESS",
@@ -168,6 +175,159 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-009 // UNSCHEDULED CENTRAL AUTHORITY REVIEW",
           "href": "files/incident-report-009.html",
           "details": "REPORT · 2026"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-020",
+      "name": "PERSONNEL TRANSFER REQUESTS",
+      "created": "2016",
+      "createdBy": "Personnel Administration",
+      "series": "PERSONNEL ADMINISTRATION",
+      "summary": "Administrative requests documenting staff transfers between departments and approved facility assignments.",
+      "files": [
+        {
+          "title": "FARB-ADM-011 // PERSONNEL TRANSFER REQUESTS",
+          "href": "files/folder-011-personnel-transfer-requests.html",
+          "details": "RECORD · 2016"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-021",
+      "name": "FACILITY DEVELOPMENT RECORDS",
+      "created": "2017",
+      "createdBy": "Facilities and Engineering",
+      "series": "FACILITY PLANNING",
+      "summary": "Progress records covering approved construction changes, engineering requests and central facility development milestones.",
+      "files": [
+        {
+          "title": "FARB-ADM-012 // FACILITY DEVELOPMENT RECORDS",
+          "href": "files/folder-012-facility-development-records.html",
+          "details": "RECORD · 2017"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-022",
+      "name": "FIELD OPERATIONS REGISTER",
+      "created": "2018",
+      "createdBy": "Field Operations",
+      "series": "FIELD OPERATIONS",
+      "summary": "A consolidated register of detection camp activity, scheduled field visits and reports submitted to the central facility.",
+      "files": [
+        {
+          "title": "FARB-OPS-013 // FIELD OPERATIONS REGISTER",
+          "href": "files/folder-013-field-operations-register.html",
+          "details": "RECORD · 2018"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-023",
+      "name": "ANOMALY CLASSIFICATION REVIEWS",
+      "created": "2019",
+      "createdBy": "Anomaly Research",
+      "series": "RESEARCH ADMINISTRATION",
+      "summary": "Review records documenting classification checks, terminology updates and research-file consistency assessments.",
+      "files": [
+        {
+          "title": "FARB-RES-014 // ANOMALY CLASSIFICATION REVIEWS",
+          "href": "files/folder-014-anomaly-classification-reviews.html",
+          "details": "RECORD · 2019"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-024",
+      "name": "RESTRICTED MATERIAL REQUESTS",
+      "created": "2020",
+      "createdBy": "Materials Control",
+      "series": "MATERIALS CONTROL",
+      "summary": "Controlled requests for access to restricted research materials, including approvals, returns and unresolved inventory checks.",
+      "files": [
+        {
+          "title": "FARB-MAT-015 // RESTRICTED MATERIAL REQUESTS",
+          "href": "files/folder-015-restricted-material-requests.html",
+          "details": "RECORD · 2020"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-025",
+      "name": "INTERNAL AUDIT FINDINGS",
+      "created": "2021",
+      "createdBy": "Internal Oversight",
+      "series": "INTERNAL OVERSIGHT",
+      "summary": "Internal audit summaries covering records management, departmental procedure and the status of corrective actions.",
+      "files": [
+        {
+          "title": "FARB-AUD-016 // INTERNAL AUDIT FINDINGS",
+          "href": "files/folder-016-internal-audit-findings.html",
+          "details": "RECORD · 2021"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-026",
+      "name": "PERSONNEL DISCREPANCY FILES",
+      "created": "2022",
+      "createdBy": "Personnel Records Review",
+      "series": "PERSONNEL OVERSIGHT",
+      "summary": "Case index documenting inconsistencies between personnel records and departmental assignment registers.",
+      "files": [
+        {
+          "title": "FARB-PER-017 // PERSONNEL DISCREPANCY FILES",
+          "href": "files/folder-017-personnel-discrepancy-files.html",
+          "details": "RECORD · 2022"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-027",
+      "name": "CENTRAL AUTHORITY DIRECTIVES",
+      "created": "2023",
+      "createdBy": "Alexander Bennett",
+      "series": "EXECUTIVE ADMINISTRATION",
+      "summary": "Formal directives issued by central authority concerning records retention, departmental reporting and review responsibilities.",
+      "files": [
+        {
+          "title": "FARB-ADM-018 // CENTRAL AUTHORITY DIRECTIVES",
+          "href": "files/folder-018-central-authority-directives.html",
+          "details": "RECORD · 2023"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-028",
+      "name": "ARCHIVE PRESERVATION PROJECT",
+      "created": "2025",
+      "createdBy": "Isabelle Laurent",
+      "series": "ARCHIVES AND RECORDS",
+      "summary": "Preservation and cross-reference records for historical FARB documents selected for long-term retention and controlled review.",
+      "files": [
+        {
+          "title": "FARB-ARC-019 // ARCHIVE PRESERVATION PROJECT",
+          "href": "files/folder-019-archive-preservation-project.html",
+          "details": "RECORD · 2025"
         }
       ],
       "employees": [],
