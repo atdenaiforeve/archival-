@@ -21,6 +21,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-002 // CENTRAL FACILITY — DEVELOPMENT COMMENCEMENT",
           "href": "files/central-facility-development-commencement.html",
           "details": "PROGRESS REPORT · 2015"
+        },
+        {
+          "title": "FARB-003 // CENTRAL FACILITY — INITIAL REQUIREMENTS REVIEW",
+          "href": "files/farb-003-site-requirements-review.html",
+          "details": "DEVELOPMENT REVIEW · 2015"
         }
       ],
       "employees": [],
@@ -39,6 +44,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-001 // ELECTRICAL INSTABILITY FOLLOWING ANOMALY TRANSFER",
           "href": "files/incident-report-001.html",
           "details": "REPORT · 2024"
+        },
+        {
+          "title": "FARB-INC-001-A // ENGINEERING FOLLOW-UP — POWER INTERRUPTION REVIEW",
+          "href": "files/incident-report-001-engineering-followup.html",
+          "details": "TECHNICAL FOLLOW-UP · 2024"
         }
       ],
       "employees": [],
@@ -56,6 +66,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-002 // UNEXPECTED PERSONNEL ACCESS",
           "href": "files/incident-report-002.html",
           "details": "REPORT · 2019"
+        },
+        {
+          "title": "FARB-INC-002-A // ACCESS REGISTER RECONCILIATION",
+          "href": "files/incident-report-002-access-audit.html",
+          "details": "AUDIT ADDENDUM · 2019"
         }
       ],
       "employees": [],
@@ -73,6 +88,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-003 // UNSCHEDULED CONTAINMENT INSPECTION",
           "href": "files/incident-report-003.html",
           "details": "REPORT · 2020"
+        },
+        {
+          "title": "FARB-INC-003-A // INSPECTION REGISTER — CORRECTION NOTICE",
+          "href": "files/incident-report-003-register-correction.html",
+          "details": "CORRECTION NOTICE · 2020"
         }
       ],
       "employees": [],
@@ -90,6 +110,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-004 // MISSING EQUIPMENT REGISTER",
           "href": "files/incident-report-004.html",
           "details": "REPORT · 2021"
+        },
+        {
+          "title": "FARB-INC-004-A // EQUIPMENT LOCATION RECONCILIATION",
+          "href": "files/incident-report-004-equipment-reconciliation.html",
+          "details": "SUPPLY ADDENDUM · 2021"
         }
       ],
       "employees": [],
@@ -107,6 +132,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-005 // COMMUNICATIONS INTERRUPTION",
           "href": "files/incident-report-005.html",
           "details": "REPORT · 2022"
+        },
+        {
+          "title": "FARB-INC-005-A // DETECTION CAMP COMMUNICATIONS — SERVICE NOTE",
+          "href": "files/incident-report-005-camp-comms-maintenance.html",
+          "details": "SERVICE NOTE · 2022"
         }
       ],
       "employees": [],
@@ -124,6 +154,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-006 // UNAUTHORISED DOCUMENT MODIFICATION",
           "href": "files/incident-report-006.html",
           "details": "REPORT · 2023"
+        },
+        {
+          "title": "FARB-INC-006-A // DOCUMENT CONTROL REVIEW — REVISION DISCREPANCY",
+          "href": "files/incident-report-006-document-control-review.html",
+          "details": "REVIEW ADDENDUM · 2023"
         }
       ],
       "employees": [],
@@ -141,6 +176,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-007 // RESTRICTED SECTOR EVACUATION",
           "href": "files/incident-report-007.html",
           "details": "REPORT · 2024"
+        },
+        {
+          "title": "FARB-INC-007-A // POST-EVACUATION FACILITY REVIEW",
+          "href": "files/incident-report-007-post-evacuation-review.html",
+          "details": "POST-INCIDENT REVIEW · 2024"
         }
       ],
       "employees": [],
@@ -158,6 +198,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-008 // DETECTION CAMP IRREGULARITY",
           "href": "files/incident-report-008.html",
           "details": "REPORT · 2025"
+        },
+        {
+          "title": "FARB-INC-008-A // CAMP D-11 — BASELINE COMPARISON",
+          "href": "files/incident-report-008-baseline-review.html",
+          "details": "ANALYSIS ADDENDUM · 2025"
         }
       ],
       "employees": [],
@@ -175,6 +220,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-INC-009 // UNSCHEDULED CENTRAL AUTHORITY REVIEW",
           "href": "files/incident-report-009.html",
           "details": "REPORT · 2026"
+        },
+        {
+          "title": "FARB-INC-009-A // CENTRAL AUTHORITY — REVIEW CONFIRMATION",
+          "href": "files/incident-report-009-authority-confirmation.html",
+          "details": "CORRESPONDENCE · 2026"
         }
       ],
       "employees": [],
@@ -192,6 +242,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-ADM-011 // PERSONNEL TRANSFER REQUESTS",
           "href": "files/folder-011-personnel-transfer-requests.html",
           "details": "RECORD · 2016"
+        },
+        {
+          "title": "FARB-ADM-011-A // TRANSFER APPROVAL — QUARTERLY SCHEDULE",
+          "href": "files/folder-011-transfer-approval-schedule.html",
+          "details": "APPROVAL REGISTER · 2016"
         }
       ],
       "employees": [],
@@ -209,6 +264,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-ADM-012 // FACILITY DEVELOPMENT RECORDS",
           "href": "files/folder-012-facility-development-records.html",
           "details": "RECORD · 2017"
+        },
+        {
+          "title": "FARB-ENG-012-A // CENTRAL FACILITY — ENGINEERING MILESTONE REPORT",
+          "href": "files/folder-012-engineering-milestone-report.html",
+          "details": "PROGRESS REPORT · 2017"
         }
       ],
       "employees": [],
@@ -226,6 +286,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-OPS-013 // FIELD OPERATIONS REGISTER",
           "href": "files/folder-013-field-operations-register.html",
           "details": "RECORD · 2018"
+        },
+        {
+          "title": "FARB-OPS-013-A // FIELD OPERATIONS — ANNUAL ACTIVITY SUMMARY",
+          "href": "files/folder-013-field-activity-summary.html",
+          "details": "ANNUAL SUMMARY · 2018"
         }
       ],
       "employees": [],
@@ -243,6 +308,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-RES-014 // ANOMALY CLASSIFICATION REVIEWS",
           "href": "files/folder-014-anomaly-classification-reviews.html",
           "details": "RECORD · 2019"
+        },
+        {
+          "title": "FARB-RES-014-A // CLASSIFICATION REVIEW — COMMITTEE MINUTES",
+          "href": "files/folder-014-classification-review-minutes.html",
+          "details": "COMMITTEE MINUTES · 2019"
         }
       ],
       "employees": [],
@@ -260,6 +330,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-MAT-015 // RESTRICTED MATERIAL REQUESTS",
           "href": "files/folder-015-restricted-material-requests.html",
           "details": "RECORD · 2020"
+        },
+        {
+          "title": "FARB-MAT-015-A // RESTRICTED MATERIAL — REQUEST DECISION REGISTER",
+          "href": "files/folder-015-material-request-decisions.html",
+          "details": "DECISION REGISTER · 2020"
         }
       ],
       "employees": [],
@@ -277,6 +352,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-AUD-016 // INTERNAL AUDIT FINDINGS",
           "href": "files/folder-016-internal-audit-findings.html",
           "details": "RECORD · 2021"
+        },
+        {
+          "title": "FARB-AUD-016-A // INTERNAL AUDIT — CORRECTIVE ACTION REGISTER",
+          "href": "files/folder-016-audit-corrective-action-register.html",
+          "details": "ACTION REGISTER · 2021"
         }
       ],
       "employees": [],
@@ -294,6 +374,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-PER-017 // PERSONNEL DISCREPANCY FILES",
           "href": "files/folder-017-personnel-discrepancy-files.html",
           "details": "RECORD · 2022"
+        },
+        {
+          "title": "FARB-PER-017-A // PERSONNEL RECORD — DISCREPANCY REVIEW OUTCOME",
+          "href": "files/folder-017-personnel-discrepancy-review.html",
+          "details": "CASE REVIEW · 2022"
         }
       ],
       "employees": [],
@@ -311,6 +396,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-ADM-018 // CENTRAL AUTHORITY DIRECTIVES",
           "href": "files/folder-018-central-authority-directives.html",
           "details": "RECORD · 2023"
+        },
+        {
+          "title": "FARB-ADM-018-A // DIRECTIVE IMPLEMENTATION — DEPARTMENTAL ACKNOWLEDGEMENTS",
+          "href": "files/folder-018-directive-implementation-review.html",
+          "details": "IMPLEMENTATION REGISTER · 2023"
         }
       ],
       "employees": [],
@@ -328,6 +418,11 @@ window.ARCHIVAL_DATA = {
           "title": "FARB-ARC-019 // ARCHIVE PRESERVATION PROJECT",
           "href": "files/folder-019-archive-preservation-project.html",
           "details": "RECORD · 2025"
+        },
+        {
+          "title": "FARB-ARC-019-A // PRESERVATION PRIORITY AND RETENTION SCHEDULE",
+          "href": "files/folder-019-preservation-priority-schedule.html",
+          "details": "PRESERVATION SCHEDULE · 2025"
         }
       ],
       "employees": [],
