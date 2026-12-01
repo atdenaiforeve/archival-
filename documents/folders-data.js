@@ -427,6 +427,28 @@ window.ARCHIVAL_DATA = {
       ],
       "employees": [],
       "employeesFiles": []
+    },
+    {
+      "code": "FARB-DOC-029",
+      "name": "CONTAINMENT FAILURE",
+      "created": "2026",
+      "createdBy": "Daniel Kowalski",
+      "series": "INCIDENT INVESTIGATION",
+      "summary": "Post-incident investigation of a localised containment breach at the central facility, including operational status and recovery assessments.",
+      "files": [
+        {
+          "title": "FARB-INC-010 // POST-INCIDENT INVESTIGATION: CONTAINMENT BREACH",
+          "href": "files/folder-020-containment-failure-investigation.html",
+          "details": "INVESTIGATION REPORT · 2026"
+        },
+        {
+          "title": "FARB-INC-010-A // FACILITY STATUS AND RECOVERY ASSESSMENT",
+          "href": "files/folder-020-facility-status-assessment.html",
+          "details": "POST-INCIDENT ADDENDUM · 2026"
+        }
+      ],
+      "employees": [],
+      "employeesFiles": []
     }
   ],
   "audio": [],
