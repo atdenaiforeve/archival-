@@ -472,3 +472,5 @@ img, svg, video, canvas { max-width: 100%; }
 
 /* Space between the personnel folder and the filed-folders section */
 #filedSection { margin-top: 26px; }
+#filedSection .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
+#filedSection .section-head::after { content: none; }
