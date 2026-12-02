@@ -469,3 +469,6 @@ img, svg, video, canvas { max-width: 100%; }
 .doc-grantedrow .doc-granted { margin: 0; }
 .doc-grantedrow .btn { min-height: 34px; padding: 0 12px; font-size: 12px; }
 .doc-grantedrow[hidden] { display: none !important; }
+
+/* Space between the personnel folder and the filed-folders section */
+#filedSection { margin-top: 26px; }
