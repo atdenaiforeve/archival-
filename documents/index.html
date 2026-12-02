@@ -54,17 +54,13 @@
 </dl>
 <section aria-labelledby="records-title">
 <div class="section-head"><h2 id="records-title">Written records directory</h2></div>
-<div class="folders">
+<div class="folders" id="docFolders">
 <button class="folder" type="button" id="openFolder" aria-haspopup="dialog" aria-controls="folderDialog">
 <span class="f-top"><svg class="icon f-icon" aria-hidden="true"><use href="#i-doc"/></svg></span>
 <span><span class="f-name">FARB // PERSONNEL RECORDS</span><span class="folder-card-detail" style="display:block">DIGITAL DIRECTORY · CREATED 2019<br>CONTENTS: EMPLOYEE ATTENDANCE REGISTER</span></span>
 <span class="f-meta"><span class="folder-lock">▣ PASSWORD REQUIRED</span></span>
 </button>
 </div>
-</section>
-<section aria-labelledby="filed-title" id="filedSection" hidden>
-<div class="section-head"><h2 id="filed-title">Filed folders</h2></div>
-<div class="folders" id="docFolders"></div>
 </section>
 <div style="height:22px"></div>
 <p class="notice"><strong>RECORDS DIVISION NOTICE</strong> — Folder access is restricted. Directory metadata is visible in the catalogue; record contents require the assigned access phrase.</p>
@@ -283,7 +279,6 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
 (() => {
  const FOLDERS = (window.ARCHIVAL_DATA && window.ARCHIVAL_DATA.folders) || [];
  if (!FOLDERS.length) return;
- const section = document.getElementById('filedSection');
  const grid = document.getElementById('docFolders');
  const box = document.getElementById('docDialog');
  const list = document.getElementById('docFileList');
@@ -454,7 +449,6 @@ const PERSONNEL_CREATED_BY=String(((window.ARCHIVAL_DATA||{}).personnel||{}).cre
  document.getElementById('docEmpNext').addEventListener('click', () => { if (current) { const st = empState(current); st.page++; paintEmployees(current); } });
  pw.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); confirm(); } });
  document.getElementById('docDialogBack').addEventListener('click', close);
- section.hidden = false;
  FOLDERS.forEach(f => {
   const b = el('button', 'folder'); b.type = 'button';
   const top = el('span', 'f-top');

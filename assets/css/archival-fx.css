@@ -470,7 +470,3 @@ img, svg, video, canvas { max-width: 100%; }
 .doc-grantedrow .btn { min-height: 34px; padding: 0 12px; font-size: 12px; }
 .doc-grantedrow[hidden] { display: none !important; }
 
-/* Space between the personnel folder and the filed-folders section */
-#filedSection { margin-top: 26px; }
-#filedSection .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 4px; }
-#filedSection .section-head::after { content: none; }
